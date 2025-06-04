@@ -26,6 +26,7 @@ DEBUG = True
 # ALLOWED_HOSTS - Fixed the main issue
 ALLOWED_HOSTS = ['guruch.pythonanywhere.com']
 
+
 # Application definition
 INSTALLED_APPS = [
     'django.contrib.admin',
