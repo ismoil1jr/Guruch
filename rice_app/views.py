@@ -68,11 +68,28 @@ def home(request):
 
 def register_view(request):
     if request.method == 'POST':
-        username = request.POST.get('username')
-        email = request.POST.get('email')
-        password = request.POST.get('password')
-        phone = request.POST.get('phone', '')
-        address = request.POST.get('address', '')
+        # Check if it's AJAX request
+        if request.content_type == 'application/json':
+            try:
+                data = json.loads(request.body)
+                username = data.get('username')
+                email = data.get('email')
+                password = data.get('password')
+                phone = data.get('phone', '')
+                address = data.get('address', '')
+            except json.JSONDecodeError:
+                return JsonResponse({'success': False, 'message': 'Invalid JSON data'})
+        else:
+            # Regular form submission
+            username = request.POST.get('username')
+            email = request.POST.get('email')
+            password = request.POST.get('password')
+            phone = request.POST.get('phone', '')
+            address = request.POST.get('address', '')
+        
+        # Validation
+        if not username or not email or not password:
+            return JsonResponse({'success': False, 'message': 'Username, email and password are required'})
         
         if User.objects.filter(username=username).exists():
             return JsonResponse({'success': False, 'message': 'Username already exists'})
@@ -80,23 +97,39 @@ def register_view(request):
         if User.objects.filter(email=email).exists():
             return JsonResponse({'success': False, 'message': 'Email already exists'})
         
-        user = User.objects.create_user(
-            username=username,
-            email=email,
-            password=password,
-            phone=phone,
-            address=address
-        )
-        
-        login(request, user)
-        return JsonResponse({'success': True, 'message': 'Registration successful'})
+        try:
+            user = User.objects.create_user(
+                username=username,
+                email=email,
+                password=password,
+                phone=phone,
+                address=address
+            )
+            
+            login(request, user)
+            return JsonResponse({'success': True, 'message': 'Registration successful'})
+        except Exception as e:
+            return JsonResponse({'success': False, 'message': f'Registration failed: {str(e)}'})
     
     return JsonResponse({'success': False, 'message': 'Invalid request method'})
 
 def login_view(request):
     if request.method == 'POST':
-        username = request.POST.get('username')
-        password = request.POST.get('password')
+        # Check if it's AJAX request
+        if request.content_type == 'application/json':
+            try:
+                data = json.loads(request.body)
+                username = data.get('username')
+                password = data.get('password')
+            except json.JSONDecodeError:
+                return JsonResponse({'success': False, 'message': 'Invalid JSON data'})
+        else:
+            # Regular form submission
+            username = request.POST.get('username')
+            password = request.POST.get('password')
+        
+        if not username or not password:
+            return JsonResponse({'success': False, 'message': 'Username and password are required'})
         
         user = authenticate(request, username=username, password=password)
         if user:

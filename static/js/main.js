@@ -29,7 +29,7 @@ class RiceMarketApp {
     if (loginForm) {
       loginForm.addEventListener("submit", (e) => {
         e.preventDefault()
-        this.submitForm(loginForm, "/login/", "loginError")
+        this.submitAuthForm(loginForm, "/login/", "loginError")
       })
     }
   }
@@ -39,20 +39,19 @@ class RiceMarketApp {
     if (registerForm) {
       registerForm.addEventListener("submit", (e) => {
         e.preventDefault()
-        this.submitForm(registerForm, "/register/", "registerError")
+        this.submitAuthForm(registerForm, "/register/", "registerError")
       })
     }
   }
 
-  async submitForm(form, url, errorElementId) {
+  async submitAuthForm(form, url, errorElementId) {
     const formData = new FormData(form)
     const submitBtn = form.querySelector('button[type="submit"]')
+    const originalText = submitBtn.innerHTML
 
     // Disable submit button to prevent double submission
-    if (submitBtn) {
-      submitBtn.disabled = true
-      submitBtn.textContent = "Loading..."
-    }
+    submitBtn.disabled = true
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Loading...'
 
     try {
       const response = await fetch(url, {
@@ -67,6 +66,15 @@ class RiceMarketApp {
 
       if (data.success) {
         this.showSuccessMessage("Success! Redirecting...")
+        // Close modal
+        const modal = form.closest(".modal")
+        if (modal) {
+          const bsModal = bootstrap.Modal.getInstance(modal)
+          if (bsModal) {
+            bsModal.hide()
+          }
+        }
+        // Reload page after short delay
         setTimeout(() => location.reload(), 1000)
       } else {
         this.showError(errorElementId, data.message)
@@ -76,10 +84,8 @@ class RiceMarketApp {
       this.showError(errorElementId, "An error occurred. Please try again.")
     } finally {
       // Re-enable submit button
-      if (submitBtn) {
-        submitBtn.disabled = false
-        submitBtn.textContent = submitBtn.dataset.originalText || "Submit"
-      }
+      submitBtn.disabled = false
+      submitBtn.innerHTML = originalText
     }
   }
 
@@ -495,7 +501,7 @@ class RiceMarketApp {
 
   initializeTooltips() {
     // Initialize Bootstrap tooltips if available
-    if (typeof bootstrap !== "undefined" && bootstrap) {
+    if (typeof bootstrap !== "undefined") {
       const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
       tooltipTriggerList.map((tooltipTriggerEl) => new bootstrap.Tooltip(tooltipTriggerEl))
     }

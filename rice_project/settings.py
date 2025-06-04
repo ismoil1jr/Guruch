@@ -33,7 +33,7 @@ SECRET_KEY = 'django-insecure-your-secret-key-here-change-in-production'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['guruch.pythonanywhere.com']
+ALLOWED_HOSTS = ['127.0.0.1','guruch.pythonanywhere.com']
 
 # Application definition
 INSTALLED_APPS = [
