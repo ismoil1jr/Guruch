@@ -1,0 +1,293 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% trans "Rice Market" %}{% endblock %}</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% if request.path != '/shorts/' %}
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'home' %}">
+                    <i class="fas fa-seedling"></i> {% trans "Rice Market" %}
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'home' %}">{% trans "Home" %}</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/shorts/' %}active{% endif %}" href="{% url 'shorts' %}">{% trans "Shorts" %}</a>
+                        </li>
+                        {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if '/messages/' in request.path %}active{% endif %} position-relative" href="{% url 'messages' %}">
+                                <i class="fas fa-envelope me-1"></i>{% trans "Messages" %}
+                                {% if unread_messages_count > 0 %}
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    {{ unread_messages_count }}
+                                </span>
+                                {% endif %}
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                    
+                    <!-- Language Selector -->
+                    <div class="language-selector me-3">
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-globe me-1"></i>
+                                {% if LANGUAGE_CODE == 'uz' %}<span class="fi fi-uz me-1"></span>O'zbek
+                                {% elif LANGUAGE_CODE == 'ru' %}<span class="fi fi-ru me-1"></span>Русский
+                                {% else %}<span class="fi fi-us me-1"></span>English{% endif %}
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <form action="{% url 'set_language' %}" method="post" class="d-inline">
+                                        {% csrf_token %}
+                                        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                                        <input type="hidden" name="language" value="uz">
+                                        <button type="submit" class="dropdown-item">
+                                            <span class="fi fi-uz me-2"></span>O'zbek
+                                        </button>
+                                    </form>
+                                </li>
+                                <li>
+                                    <form action="{% url 'set_language' %}" method="post" class="d-inline">
+                                        {% csrf_token %}
+                                        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                                        <input type="hidden" name="language" value="ru">
+                                        <button type="submit" class="dropdown-item">
+                                            <span class="fi fi-ru me-2"></span>Русский
+                                        </button>
+                                    </form>
+                                </li>
+                                <li>
+                                    <form action="{% url 'set_language' %}" method="post" class="d-inline">
+                                        {% csrf_token %}
+                                        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                                        <input type="hidden" name="language" value="en">
+                                        <button type="submit" class="dropdown-item">
+                                            <span class="fi fi-us me-2"></span>English
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex">
+                        {% if user.is_authenticated %}
+                            <div class="dropdown">
+                                <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                                    {% if user.profile_image %}
+                                        <img src="{{ user.profile_image.url }}" alt="{{ user.username }}" class="rounded-circle me-1" style="width: 25px; height: 25px; object-fit: cover;">
+                                    {% else %}
+                                        <i class="fas fa-user me-1"></i>
+                                    {% endif %}
+                                    {{ user.username }}
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="{% url 'profile' %}">
+                                        <i class="fas fa-user me-2"></i>{% trans "My Profile" %}
+                                    </a></li>
+                                    {% if user.user_type == 'seller' %}
+                                        <li><a class="dropdown-item" href="{% url 'add_product' %}">
+                                            <i class="fas fa-plus me-2"></i>{% trans "Add Product" %}
+                                        </a></li>
+                                        <li><a class="dropdown-item" href="{% url 'add_short' %}">
+                                            <i class="fas fa-video me-2"></i>{% trans "Add Short" %}
+                                        </a></li>
+                                    {% elif user.user_type == 'buyer' %}
+                                        <li><a class="dropdown-item" href="{% url 'become_seller' %}">
+                                            <i class="fas fa-store me-2"></i>{% trans "Become a Seller" %}
+                                        </a></li>
+                                    {% endif %}
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{% url 'logout' %}">
+                                        <i class="fas fa-sign-out-alt me-2"></i>{% trans "Logout" %}
+                                    </a></li>
+                                </ul>
+                            </div>
+                        {% else %}
+                            <button type="button" class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                                <i class="fas fa-sign-in-alt me-1"></i>{% trans "Login" %}
+                            </button>
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#registerModal">
+                                <i class="fas fa-user-plus me-1"></i>{% trans "Register" %}
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    {% endif %}
+    
+    <main>
+        {% if messages %}
+            <div class="container mt-3">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                        <i class="fas fa-info-circle me-2"></i>{{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        {% block content %}{% endblock %}
+    </main>
+    
+    {% if request.path != '/shorts/' %}
+    <footer class="site-footer mt-5 py-4 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-seedling me-2"></i>{% trans "Rice Market" %}</h5>
+                    <p>{% trans "The best place to buy and sell rice products." %}</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>{% trans "Quick Links" %}</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'home' %}" class="text-decoration-none">
+                            <i class="fas fa-home me-1"></i>{% trans "Home" %}
+                        </a></li>
+                        <li><a href="{% url 'shorts' %}" class="text-decoration-none">
+                            <i class="fas fa-video me-1"></i>{% trans "Shorts" %}
+                        </a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>{% trans "Contact" %}</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i> info@ricemarket.com</li>
+                        <li><i class="fas fa-phone me-2"></i> +998 90 123 45 67</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Tashkent, Uzbekistan</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2025 {% trans "Rice Market. All rights reserved." %}</p>
+            </div>
+        </div>
+    </footer>
+    {% endif %}
+    
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-sign-in-alt me-2"></i>{% trans "Login" %}
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="loginUsername" class="form-label">
+                                <i class="fas fa-user me-1"></i>{% trans "Username" %}
+                            </label>
+                            <input type="text" class="form-control" id="loginUsername" name="username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">
+                                <i class="fas fa-lock me-1"></i>{% trans "Password" %}
+                            </label>
+                            <input type="password" class="form-control" id="loginPassword" name="password" required>
+                        </div>
+                        <div class="alert alert-danger d-none" id="loginError"></div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-sign-in-alt me-1"></i>{% trans "Login" %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-user-plus me-2"></i>{% trans "Register" %}
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="registerUsername" class="form-label">
+                                <i class="fas fa-user me-1"></i>{% trans "Username" %}
+                            </label>
+                            <input type="text" class="form-control" id="registerUsername" name="username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerEmail" class="form-label">
+                                <i class="fas fa-envelope me-1"></i>{% trans "Email" %}
+                            </label>
+                            <input type="email" class="form-control" id="registerEmail" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerPassword" class="form-label">
+                                <i class="fas fa-lock me-1"></i>{% trans "Password" %}
+                            </label>
+                            <input type="password" class="form-control" id="registerPassword" name="password" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerPhone" class="form-label">
+                                <i class="fas fa-phone me-1"></i>{% trans "Phone" %} ({% trans "optional" %})
+                            </label>
+                            <input type="tel" class="form-control" id="registerPhone" name="phone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerAddress" class="form-label">
+                                <i class="fas fa-map-marker-alt me-1"></i>{% trans "Address" %} ({% trans "optional" %})
+                            </label>
+                            <textarea class="form-control" id="registerAddress" name="address" rows="2"></textarea>
+                        </div>
+                        <div class="alert alert-danger d-none" id="registerError"></div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-user-plus me-1"></i>{% trans "Register" %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% load static %}
+{% load i18n %}
+
+<div class="language-selector dropdown">
+    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="fas fa-globe me-1"></i>
+        {% for lang in languages %}
+            {% if lang.is_active %}
+                <span class="flag-icon flag-{{ lang.code }} me-1"></span>
+                {{ lang.title }}
+            {% endif %}
+        {% endfor %}
+    </button>
+    
+    <ul class="dropdown-menu" aria-labelledby="languageDropdown">
+        {% for lang in languages %}
+        <li>
+            <a class="dropdown-item {% if lang.is_active %}active{% endif %}" href="{{ lang.url }}">
+                <span class="flag-icon flag-{{ lang.code }} me-2"></span>
+                {{ lang.title }}
+                {% if lang.is_active %}
+                    <i class="fas fa-check ms-auto text-success"></i>
+                {% endif %}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</div>

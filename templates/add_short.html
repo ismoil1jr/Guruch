@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Edit Short Video" %} - {% trans "Rice Market" %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">
+                        <i class="fas fa-video me-2"></i>{% trans "Edit Short Video" %}
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- Current Video -->
+                        {% if short.video %}
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">{% trans "Current Video" %}</h5>
+                                <div class="current-video-container">
+                                    <video controls class="current-video">
+                                        <source src="{{ short.video.url }}" type="video/mp4">
+                                        {% trans "Your browser does not support the video tag." %}
+                                    </video>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Uzbek Translation -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">
+                                    <span class="fi fi-uz me-2"></span>{% trans "Uzbek Translation" %} *
+                                </h5>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.title_uz.id_for_label }}" class="form-label">{{ form.title_uz.label }}</label>
+                                    {{ form.title_uz }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.description_uz.id_for_label }}" class="form-label">{{ form.description_uz.label }}</label>
+                                    {{ form.description_uz }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Russian Translation -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">
+                                    <span class="fi fi-ru me-2"></span>{% trans "Russian Translation" %} *
+                                </h5>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.title_ru.id_for_label }}" class="form-label">{{ form.title_ru.label }}</label>
+                                    {{ form.title_ru }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.description_ru.id_for_label }}" class="form-label">{{ form.description_ru.label }}</label>
+                                    {{ form.description_ru }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- English Translation (Optional) -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">
+                                    <span class="fi fi-us me-2"></span>{% trans "English Translation" %} ({% trans "optional" %})
+                                </h5>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.title_en.id_for_label }}" class="form-label">{{ form.title_en.label }}</label>
+                                    {{ form.title_en }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.description_en.id_for_label }}" class="form-label">{{ form.description_en.label }}</label>
+                                    {{ form.description_en }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Video Upload -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">{% trans "Replace Video" %}</h5>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.video.id_for_label }}" class="form-label">{% trans "New Video" %} ({% trans "optional" %})</label>
+                                    {{ form.video }}
+                                    <div class="form-text">{% trans "Leave empty to keep current video. Max 20 seconds." %}</div>
+                                    <video id="videoPreview" class="video-preview mt-2" controls style="display: none;">
+                                    </video>
+                                    <div id="videoDuration" class="mt-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{% url 'profile' %}" class="btn btn-outline-secondary me-md-2">
+                                <i class="fas fa-times me-1"></i>{% trans "Cancel" %}
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i>{% trans "Update Short" %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle video preview
+    const videoInput = document.getElementById('{{ form.video.id_for_label }}');
+    const videoPreview = document.getElementById('videoPreview');
+    const videoDuration = document.getElementById('videoDuration');
+    
+    if (videoInput) {
+        videoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            
+            if (file) {
+                if (!file.type.startsWith('video/')) {
+                    alert('{% trans "Please select a valid video file." %}');
+                    return;
+                }
+                
+                const url = URL.createObjectURL(file);
+                videoPreview.src = url;
+                videoPreview.style.display = 'block';
+                
+                videoPreview.addEventListener('loadedmetadata', function() {
+                    const duration = videoPreview.duration;
+                    
+                    if (duration > 20) {
+                        videoDuration.innerHTML = '<span class="text-danger"><i class="fas fa-exclamation-triangle"></i> {% trans "Video is longer than 20 seconds" %}</span>';
+                    } else {
+                        videoDuration.innerHTML = `<span class="text-success"><i class="fas fa-check"></i> {% trans "Duration:" %} ${Math.round(duration)}s</span>`;
+                    }
+                });
+            } else {
+                videoPreview.style.display = 'none';
+                videoDuration.innerHTML = '';
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
+
+{% endblock %}

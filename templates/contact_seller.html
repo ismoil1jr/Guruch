@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Contact" %} {{ seller.username }} - {% trans "Rice Market" %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Seller Info Card -->
+            <div class="seller-info-card">
+                <div class="row align-items-center">
+                    <div class="col-md-3 text-center">
+                        {% if seller.profile_image %}
+                        <img src="{{ seller.profile_image.url }}" alt="{{ seller.username }}" class="seller-avatar-contact">
+                        {% else %}
+                        <div class="seller-avatar-contact seller-avatar-placeholder">
+                            <i class="fas fa-user fa-2x text-muted"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-9">
+                        <h3 class="seller-name">{{ seller.username }}</h3>
+                        <div class="seller-badge-contact">
+                            <i class="fas fa-store me-1"></i>{% trans "Seller" %}
+                        </div>
+                        <div class="seller-meta-contact">
+                            {% if seller.phone %}
+                            <div class="contact-info-item">
+                                <i class="fas fa-phone text-success me-2"></i>
+                                <span>{{ seller.phone }}</span>
+                            </div>
+                            {% endif %}
+                            {% if seller.address %}
+                            <div class="contact-info-item">
+                                <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                                <span>{{ seller.address }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <a href="{% url 'seller_profile' seller.id %}" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-user me-1"></i>{% trans "View Profile" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="contact-form-card">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="fas fa-envelope me-2 text-primary"></i>{% trans "Send Message to" %} {{ seller.username }}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" id="contactForm">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <label for="subject" class="form-label">
+                                <i class="fas fa-tag me-1"></i>{% trans "Subject" %}
+                            </label>
+                            <input type="text" class="form-control" id="subject" name="subject" 
+                                   placeholder="{% trans 'Enter message subject...' %}" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="content" class="form-label">
+                                <i class="fas fa-comment me-1"></i>{% trans "Message" %} *
+                            </label>
+                            <textarea class="form-control" id="content" name="content" rows="6" 
+                                      placeholder="{% trans 'Write your message here...' %}" required></textarea>
+                            <div class="form-text">{% trans "Be specific about your inquiry to get a better response." %}</div>
+                        </div>
+                        
+                        <div class="message-templates">
+                            <label class="form-label">
+                                <i class="fas fa-lightbulb me-1"></i>{% trans "Quick Templates" %}
+                            </label>
+                            <div class="template-buttons">
+                                <button type="button" class="btn btn-outline-secondary btn-sm template-btn" 
+                                        data-template="{% trans 'Hello! I am interested in your rice products. Could you please provide more information about pricing and availability?' %}">
+                                    {% trans "Product Inquiry" %}
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm template-btn" 
+                                        data-template="{% trans 'Hi! I would like to know about your delivery options and minimum order quantities.' %}">
+                                    {% trans "Delivery Info" %}
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm template-btn" 
+                                        data-template="{% trans 'Hello! Can you provide samples of your rice products? I am interested in bulk purchasing.' %}">
+                                    {% trans "Bulk Order" %}
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>{% trans "Send Message" %}
+                            </button>
+                            <a href="{% url 'seller_profile' seller.id %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-arrow-left me-2"></i>{% trans "Back to Profile" %}
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Contact Tips -->
+            <div class="contact-tips-card">
+                <h5 class="tips-title">
+                    <i class="fas fa-info-circle me-2 text-info"></i>{% trans "Contact Tips" %}
+                </h5>
+                <ul class="tips-list">
+                    <li>{% trans "Be clear and specific about your requirements" %}</li>
+                    <li>{% trans "Include quantity and delivery location if applicable" %}</li>
+                    <li>{% trans "Ask about payment methods and terms" %}</li>
+                    <li>{% trans "Request product samples for quality verification" %}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle template button clicks
+    document.querySelectorAll('.template-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const template = this.dataset.template;
+            const contentTextarea = document.getElementById('content');
+            contentTextarea.value = template;
+            contentTextarea.focus();
+        });
+    });
+    
+    // Handle form submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        
+        // Show loading state
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>{% trans "Sending..." %}';
+        
+        // Re-enable button after form submission (in case of validation errors)
+        setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+        }, 3000);
+    });
+});
+</script>
+{% endblock %}
+
+{% endblock %}

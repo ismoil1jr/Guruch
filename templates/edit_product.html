@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Edit Product" %} - {% trans "Rice Market" %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">
+                        <i class="fas fa-edit me-2"></i>{% trans "Edit Product" %}
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- Basic Information -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">{% trans "Basic Information" %}</h5>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.rice_type.id_for_label }}" class="form-label">{% trans "Rice Type" %} *</label>
+                                    {{ form.rice_type }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.price_per_kg.id_for_label }}" class="form-label">{% trans "Price per KG" %} ($) *</label>
+                                    {{ form.price_per_kg }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.location.id_for_label }}" class="form-label">{% trans "Location" %} *</label>
+                                    {{ form.location }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Current Images -->
+                        {% if product.images.all %}
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">{% trans "Current Images" %}</h5>
+                            </div>
+                            <div class="col-12">
+                                <div class="row" id="current-images">
+                                    {% for image in product.images.all %}
+                                    <div class="col-md-3 mb-3" id="image-container-{{ image.id }}">
+                                        <div class="position-relative">
+                                            <img src="{{ image.image.url }}" alt="{{ product.name }}" class="img-thumbnail w-100" style="height: 150px; object-fit: cover;">
+                                            <button type="button" class="btn btn-sm btn-danger position-absolute top-0 end-0 m-1 delete-image" data-image-id="{{ image.id }}" title="{% trans 'Delete Image' %}">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Uzbek Translation -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">
+                                    <span class="fi fi-uz me-2"></span>{% trans "Uzbek Translation" %} *
+                                </h5>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.name_uz.id_for_label }}" class="form-label">{{ form.name_uz.label }}</label>
+                                    {{ form.name_uz }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.description_uz.id_for_label }}" class="form-label">{{ form.description_uz.label }}</label>
+                                    {{ form.description_uz }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.delivery_regions_uz.id_for_label }}" class="form-label">{{ form.delivery_regions_uz.label }}</label>
+                                    {{ form.delivery_regions_uz }}
+                                    <div class="form-text">{{ form.delivery_regions_uz.help_text }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Russian Translation -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">
+                                    <span class="fi fi-ru me-2"></span>{% trans "Russian Translation" %} *
+                                </h5>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.name_ru.id_for_label }}" class="form-label">{{ form.name_ru.label }}</label>
+                                    {{ form.name_ru }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.description_ru.id_for_label }}" class="form-label">{{ form.description_ru.label }}</label>
+                                    {{ form.description_ru }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.delivery_regions_ru.id_for_label }}" class="form-label">{{ form.delivery_regions_ru.label }}</label>
+                                    {{ form.delivery_regions_ru }}
+                                    <div class="form-text">{{ form.delivery_regions_ru.help_text }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- English Translation (Optional) -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">
+                                    <span class="fi fi-us me-2"></span>{% trans "English Translation" %} ({% trans "optional" %})
+                                </h5>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.name_en.id_for_label }}" class="form-label">{{ form.name_en.label }}</label>
+                                    {{ form.name_en }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.description_en.id_for_label }}" class="form-label">{{ form.description_en.label }}</label>
+                                    {{ form.description_en }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.delivery_regions_en.id_for_label }}" class="form-label">{{ form.delivery_regions_en.label }}</label>
+                                    {{ form.delivery_regions_en }}
+                                    <div class="form-text">{{ form.delivery_regions_en.help_text }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Media Files -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">{% trans "Add New Media" %}</h5>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.images.id_for_label }}" class="form-label">{{ form.images.label }}</label>
+                                    {{ form.images }}
+                                    <div class="form-text">{% trans "Add more images (up to 8 total)" %}</div>
+                                    <div id="image-preview" class="row mt-2"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.video.id_for_label }}" class="form-label">{% trans "Product Video" %} ({% trans "optional" %})</label>
+                                    {{ form.video }}
+                                    <div class="form-text">{% trans "Replace current video" %}</div>
+                                    {% if product.video %}
+                                    <div class="mt-2">
+                                        <small class="text-muted">{% trans "Current video:" %}</small>
+                                        <video controls class="w-100" style="max-height: 200px;">
+                                            <source src="{{ product.video.url }}" type="video/mp4">
+                                        </video>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{% url 'profile' %}" class="btn btn-outline-secondary me-md-2">
+                                <i class="fas fa-times me-1"></i>{% trans "Cancel" %}
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i>{% trans "Update Product" %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle image deletion
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.delete-image')) {
+            const button = e.target.closest('.delete-image');
+            const imageId = button.dataset.imageId;
+            
+            if (confirm('{% trans "Are you sure you want to delete this image?" %}')) {
+                fetch(`{% url 'delete_product_image' 0 %}`.replace('0', imageId), {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById(`image-container-${imageId}`).remove();
+                        
+                        // Show success message
+                        const alert = document.createElement('div');
+                        alert.className = 'alert alert-success alert-dismissible fade show';
+                        alert.innerHTML = `
+                            <i class="fas fa-check-circle me-2"></i>{% trans "Image deleted successfully!" %}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        `;
+                        document.querySelector('.container').insertBefore(alert, document.querySelector('.row'));
+                        
+                        // Auto-hide after 3 seconds
+                        setTimeout(() => {
+                            alert.remove();
+                        }, 3000);
+                    } else {
+                        alert('{% trans "Error deleting image:" %} ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('{% trans "An error occurred while deleting the image." %}');
+                });
+            }
+        }
+    });
+    
+    // Handle new image preview
+    const imageInput = document.getElementById('{{ form.images.id_for_label }}');
+    if (imageInput) {
+        imageInput.addEventListener('change', function(e) {
+            const files = e.target.files;
+            const previewContainer = document.getElementById('image-preview');
+            previewContainer.innerHTML = '';
+            
+            Array.from(files).forEach((file, index) => {
+                if (index < 8) { // Limit to 8 images
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            const div = document.createElement('div');
+                            div.className = 'col-3 mb-2';
+                            div.innerHTML = `
+                                <div class="position-relative">
+                                    <img src="${e.target.result}" class="img-thumbnail w-100" style="height: 80px; object-fit: cover;">
+                                    <small class="text-muted d-block text-center">${file.name}</small>
+                                </div>
+                            `;
+                            previewContainer.appendChild(div);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+            });
+            
+            if (files.length > 8) {
+                alert('{% trans "Only the first 8 images will be uploaded." %}');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
+
+{% endblock %}

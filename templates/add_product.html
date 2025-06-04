@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+{% load parler_tags %}
+
+{% block title %}{% trans "Add Product - Rice Market" %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">
+                        <i class="fas fa-plus-circle me-2"></i>{% trans "Add New Product" %}
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- Basic Information -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">{% trans "Basic Information" %}</h5>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.rice_type.id_for_label }}" class="form-label">{% trans "Rice Type" %} *</label>
+                                    {{ form.rice_type }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.price_per_kg.id_for_label }}" class="form-label">{% trans "Price per KG" %} ($) *</label>
+                                    {{ form.price_per_kg }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.location.id_for_label }}" class="form-label">{% trans "Location" %} *</label>
+                                    {{ form.location }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Uzbek Translation -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">
+                                    <span class="fi fi-uz me-2"></span>{% trans "Uzbek Translation" %} *
+                                </h5>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.name_uz.id_for_label }}" class="form-label">{{ form.name_uz.label }}</label>
+                                    {{ form.name_uz }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.description_uz.id_for_label }}" class="form-label">{{ form.description_uz.label }}</label>
+                                    {{ form.description_uz }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.delivery_regions_uz.id_for_label }}" class="form-label">{{ form.delivery_regions_uz.label }}</label>
+                                    {{ form.delivery_regions_uz }}
+                                    <div class="form-text">{{ form.delivery_regions_uz.help_text }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Russian Translation -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">
+                                    <span class="fi fi-ru me-2"></span>{% trans "Russian Translation" %} *
+                                </h5>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.name_ru.id_for_label }}" class="form-label">{{ form.name_ru.label }}</label>
+                                    {{ form.name_ru }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.description_ru.id_for_label }}" class="form-label">{{ form.description_ru.label }}</label>
+                                    {{ form.description_ru }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.delivery_regions_ru.id_for_label }}" class="form-label">{{ form.delivery_regions_ru.label }}</label>
+                                    {{ form.delivery_regions_ru }}
+                                    <div class="form-text">{{ form.delivery_regions_ru.help_text }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- English Translation (Optional) -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">
+                                    <span class="fi fi-us me-2"></span>{% trans "English Translation" %} ({% trans "optional" %})
+                                </h5>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.name_en.id_for_label }}" class="form-label">{{ form.name_en.label }}</label>
+                                    {{ form.name_en }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.description_en.id_for_label }}" class="form-label">{{ form.description_en.label }}</label>
+                                    {{ form.description_en }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="{{ form.delivery_regions_en.id_for_label }}" class="form-label">{{ form.delivery_regions_en.label }}</label>
+                                    {{ form.delivery_regions_en }}
+                                    <div class="form-text">{{ form.delivery_regions_en.help_text }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Media Files -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2">{% trans "Media Files" %}</h5>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.images.id_for_label }}" class="form-label">{{ form.images.label }}</label>
+                                    {{ form.images }}
+                                    <div class="form-text">{% trans "Upload up to 8 high-quality images of your product" %}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.video.id_for_label }}" class="form-label">{% trans "Product Video" %} ({% trans "optional" %})</label>
+                                    {{ form.video }}
+                                    <div class="form-text">{% trans "Upload a video showcasing your product" %}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{% url 'profile' %}" class="btn btn-outline-secondary me-md-2">
+                                <i class="fas fa-times me-1"></i>{% trans "Cancel" %}
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i>{% trans "Add Product" %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.fi {
+    width: 20px;
+    height: 15px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+}
+.fi-uz { background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMTUiIHZpZXdCb3g9IjAgMCAyMCAxNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjE1IiBmaWxsPSIjMDA5OUNDIi8+CjxyZWN0IHk9IjUiIHdpZHRoPSIyMCIgaGVpZ2h0PSI1IiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjEwIiB3aWR0aD0iMjAiIGhlaWdodD0iNSIgZmlsbD0iIzAwOTk0NCIvPgo8L3N2Zz4K'); }
+.fi-ru { background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMTUiIHZpZXdCb3g9IjAgMCAyMCAxNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjE1IiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjUiIHdpZHRoPSIyMCIgaGVpZ2h0PSI1IiBmaWxsPSIjMDA1MkE1Ii8+CjxyZWN0IHk9IjEwIiB3aWR0aD0iMjAiIGhlaWdodD0iNSIgZmlsbD0iI0Q1MkIxRSIvPgo8L3N2Zz4K'); }
+.fi-us { background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMTUiIHZpZXdCb3g9IjAgMCAyMCAxNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjE1IiBmaWxsPSIjQjIyMjM0Ii8+CjxyZWN0IHk9IjEiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxIiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjMiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxIiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxIiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjciIHdpZHRoPSIyMCIgaGVpZ2h0PSIxIiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjkiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxIiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjExIiB3aWR0aD0iMjAiIGhlaWdodD0iMSIgZmlsbD0iI0ZGRkZGRiIvPgo8cmVjdCB5PSIxMyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEiIGZpbGw9IiNGRkZGRkYiLz4KPHJlY3Qgd2lkdGg9IjgiIGhlaWdodD0iOCIgZmlsbD0iIzNDM0I2RSIvPgo8L3N2Zz4K'); }
+</style>
+{% endblock %}

@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Messages" %} - {% trans "Rice Market" %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">{% trans "Conversations" %}</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    {% for user in conversation_users %}
+                    <a href="{% url 'messages' %}?user={{ user.id }}" class="list-group-item list-group-item-action {% if selected_user and selected_user.id == user.id %}active{% endif %}">
+                        <div class="d-flex align-items-center">
+                            {% if user.profile_image %}
+                            <img src="{{ user.profile_image.url }}" alt="{{ user.username }}" class="rounded-circle me-2" style="width: 40px; height: 40px; object-fit: cover;">
+                            {% else %}
+                            <div class="rounded-circle bg-light me-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i class="fas fa-user text-muted"></i>
+                            </div>
+                            {% endif %}
+                            <div class="flex-grow-1">
+                                <div class="fw-bold">{{ user.username }}</div>
+                                <small class="text-muted">
+                                    {% if user.user_type == 'seller' %}
+                                    <i class="fas fa-store me-1"></i>{% trans "Seller" %}
+                                    {% else %}
+                                    <i class="fas fa-user me-1"></i>{% trans "Buyer" %}
+                                    {% endif %}
+                                </small>
+                            </div>
+                            {% if user.unread_count > 0 %}
+                            <span class="badge bg-danger">
+                                {{ user.unread_count }}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </a>
+                    {% empty %}
+                    <div class="list-group-item text-center py-4">
+                        <i class="fas fa-comments fa-2x text-muted mb-2"></i>
+                        <p class="mb-0">{% trans "No conversations yet" %}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    {% if selected_user %}
+                    <div class="d-flex align-items-center">
+                        {% if selected_user.profile_image %}
+                        <img src="{{ selected_user.profile_image.url }}" alt="{{ selected_user.username }}" class="rounded-circle me-2" style="width: 40px; height: 40px; object-fit: cover;">
+                        {% else %}
+                        <div class="rounded-circle bg-light me-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <i class="fas fa-user text-muted"></i>
+                        </div>
+                        {% endif %}
+                        <div>
+                            <h5 class="mb-0">{{ selected_user.username }}</h5>
+                            <small class="text-muted">
+                                {% if selected_user.user_type == 'seller' %}
+                                <i class="fas fa-store me-1"></i>{% trans "Seller" %}
+                                {% else %}
+                                <i class="fas fa-user me-1"></i>{% trans "Buyer" %}
+                                {% endif %}
+                            </small>
+                        </div>
+                        <div class="ms-auto">
+                            <a href="{% url 'seller_profile' selected_user.id %}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-user me-1"></i>{% trans "View Profile" %}
+                            </a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <h5 class="mb-0">{% trans "Messages" %}</h5>
+                    {% endif %}
+                </div>
+                
+                <div class="card-body p-0">
+                    {% if selected_user %}
+                    <div class="messages-container" style="height: 400px; overflow-y: auto; padding: 1rem;">
+                        {% for message in messages_list %}
+                        <div class="message {% if message.sender == request.user %}message-sent{% else %}message-received{% endif %} mb-3">
+                            <div class="message-content p-3 rounded {% if message.sender == request.user %}bg-primary text-white ms-auto{% else %}bg-light{% endif %}" style="max-width: 75%;">
+                                {% if message.subject %}
+                                <div class="message-subject fw-bold mb-1">{{ message.subject }}</div>
+                                {% endif %}
+                                <div class="message-text">{{ message.content }}</div>
+                                <div class="message-time text-end mt-1">
+                                    <small class="{% if message.sender == request.user %}text-white-50{% else %}text-muted{% endif %}">
+                                        {{ message.created_at|date:"M d, Y H:i" }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-comments fa-3x text-muted mb-3"></i>
+                            <p>{% trans "No messages yet. Start a conversation!" %}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="border-top p-3">
+                        <form id="messageForm">
+                            {% csrf_token %}
+                            <input type="hidden" name="recipient_id" value="{{ selected_user.id }}">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" name="subject" placeholder="{% trans 'Subject (optional)' %}">
+                            </div>
+                            <div class="input-group">
+                                <textarea class="form-control" name="content" rows="2" placeholder="{% trans 'Type your message...' %}" required></textarea>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-envelope fa-3x text-muted mb-3"></i>
+                        <p>{% trans "Select a conversation to view messages" %}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Scroll to bottom of messages container
+        const messagesContainer = document.querySelector('.messages-container');
+        if (messagesContainer) {
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        // Handle message form submission
+        const messageForm = document.getElementById('messageForm');
+        if (messageForm) {
+            messageForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this);
+                const submitBtn = this.querySelector('button[type="submit"]');
+                
+                // Disable button during submission
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                
+                fetch('{% url "send_message" %}', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Add the new message to the UI
+                        const messagesContainer = document.querySelector('.messages-container');
+                        const messageDiv = document.createElement('div');
+                        messageDiv.className = 'message message-sent mb-3';
+                        
+                        const subject = formData.get('subject');
+                        const subjectHtml = subject ? `<div class="message-subject fw-bold mb-1">${subject}</div>` : '';
+                        
+                        messageDiv.innerHTML = `
+                            <div class="message-content p-3 rounded bg-primary text-white ms-auto" style="max-width: 75%;">
+                                ${subjectHtml}
+                                <div class="message-text">${data.message.content}</div>
+                                <div class="message-time text-end mt-1">
+                                    <small class="text-white-50">
+                                        ${new Date().toLocaleString()}
+                                    </small>
+                                </div>
+                            </div>
+                        `;
+                        
+                        messagesContainer.appendChild(messageDiv);
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                        
+                        // Clear the form
+                        messageForm.reset();
+                    } else {
+                        alert('Error sending message: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error sending message. Please try again.');
+                })
+                .finally(() => {
+                    // Re-enable button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                });
+            });
+        }
+    });
+</script>
+{% endblock %}
+
+{% endblock %}
