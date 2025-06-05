@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-03 22:02+0500\n"
+"POT-Creation-Date: 2025-06-05 16:54+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -132,16 +132,20 @@ msgid "Business Address (English)"
 msgstr "Business Address"
 
 # Models
-#: .\rice_app\models.py:18
+#: .\rice_app\models.py:18 .\templates\messages.html:32
+#: .\templates\messages.html:71 .\templates\profile.html:31
 msgid "Buyer"
 msgstr "Buyer"
 
-#: .\rice_app\models.py:19 .\rice_app\models.py:136 .\rice_app\models.py:225
-#: .\rice_app\models.py:257 .\rice_app\models.py:340
+#: .\rice_app\models.py:19 .\rice_app\models.py:140 .\rice_app\models.py:229
+#: .\rice_app\models.py:261 .\rice_app\models.py:344
+#: .\templates\contact_seller.html:26 .\templates\messages.html:30
+#: .\templates\messages.html:69 .\templates\profile.html:27
+#: .\templates\seller_profile.html:22
 msgid "Seller"
 msgstr "Seller"
 
-#: .\rice_app\models.py:20
+#: .\rice_app\models.py:20 .\templates\profile.html:29
 msgid "Admin"
 msgstr "Admin"
 
@@ -149,20 +153,21 @@ msgstr "Admin"
 msgid "User Type"
 msgstr "User Type"
 
-#: .\rice_app\models.py:31 .\rice_app\models.py:79
+#: .\rice_app\models.py:31 .\rice_app\models.py:83
 msgid "Phone Number"
 msgstr "Phone Number"
 
-#: .\rice_app\models.py:35 .\templates\base.html:252
+#: .\rice_app\models.py:35 .\templates\base.html:284
+#: .\templates\profile.html:292
 msgid "Address"
 msgstr "Address"
 
-#: .\rice_app\models.py:41
+#: .\rice_app\models.py:41 .\templates\profile.html:297
 msgid "Profile Image"
 msgstr "Profile Image"
 
-#: .\rice_app\models.py:45 .\rice_app\models.py:75 .\rice_app\models.py:280
-#: .\rice_app\models.py:305
+#: .\rice_app\models.py:45 .\rice_app\models.py:79 .\rice_app\models.py:284
+#: .\rice_app\models.py:309 .\rice_app\models.py:365
 msgid "User"
 msgstr "User"
 
@@ -170,224 +175,288 @@ msgstr "User"
 msgid "Users"
 msgstr "Users"
 
-#: .\rice_app\models.py:54
+#: .\rice_app\models.py:58
 msgid "Pending"
 msgstr "Pending"
 
-#: .\rice_app\models.py:55
+#: .\rice_app\models.py:59
 msgid "Approved"
 msgstr "Approved"
 
-#: .\rice_app\models.py:56
+#: .\rice_app\models.py:60
 msgid "Rejected"
 msgstr "Rejected"
 
-#: .\rice_app\models.py:62
+#: .\rice_app\models.py:66
 msgid "Business Name"
 msgstr "Business Name"
 
-#: .\rice_app\models.py:65
+#: .\rice_app\models.py:69
 msgid "Business Address"
 msgstr "Business Address"
 
-#: .\rice_app\models.py:68 .\rice_app\models.py:124 .\rice_app\models.py:217
-#: .\templates\home.html:130
+#: .\rice_app\models.py:72 .\rice_app\models.py:128 .\rice_app\models.py:221
+#: .\templates\category.html:260 .\templates\home.html:235
+#: .\templates\seller_profile.html:242
 msgid "Description"
 msgstr "Description"
 
-#: .\rice_app\models.py:85
+#: .\rice_app\models.py:89
 msgid "Status"
 msgstr "Status"
 
-#: .\rice_app\models.py:89 .\rice_app\models.py:164 .\rice_app\models.py:237
-#: .\rice_app\models.py:289 .\rice_app\models.py:317 .\rice_app\models.py:344
+#: .\rice_app\models.py:93 .\rice_app\models.py:168 .\rice_app\models.py:241
+#: .\rice_app\models.py:293 .\rice_app\models.py:321 .\rice_app\models.py:348
+#: .\rice_app\models.py:375 .\rice_app\models.py:413
 msgid "Created At"
 msgstr "Created At"
 
-#: .\rice_app\models.py:94
+#: .\rice_app\models.py:98
 msgid "Processed At"
 msgstr "Processed At"
 
-#: .\rice_app\models.py:98
+#: .\rice_app\models.py:102
 msgid "Seller Request"
 msgstr "Seller Request"
 
-#: .\rice_app\models.py:99
+#: .\rice_app\models.py:103
 msgid "Seller Requests"
 msgstr "Seller Requests"
 
-#: .\rice_app\models.py:107
+#: .\rice_app\models.py:111
 msgid "Basmati"
 msgstr "Basmati"
 
-#: .\rice_app\models.py:108
+#: .\rice_app\models.py:112
 msgid "Jasmine"
 msgstr "Jasmine"
 
-#: .\rice_app\models.py:109
+#: .\rice_app\models.py:113
 msgid "Brown Rice"
 msgstr "Brown Rice"
 
-#: .\rice_app\models.py:110
+#: .\rice_app\models.py:114
 msgid "White Rice"
 msgstr "White Rice"
 
-#: .\rice_app\models.py:111
+#: .\rice_app\models.py:115
 msgid "Wild Rice"
 msgstr "Wild Rice"
 
-#: .\rice_app\models.py:112
+#: .\rice_app\models.py:116
 msgid "Arborio"
 msgstr "Arborio"
 
-#: .\rice_app\models.py:113
+#: .\rice_app\models.py:117
 msgid "Sushi Rice"
 msgstr "Sushi Rice"
 
-#: .\rice_app\models.py:114
+#: .\rice_app\models.py:118
 msgid "Long Grain"
 msgstr "Long Grain"
 
-#: .\rice_app\models.py:115
+#: .\rice_app\models.py:119
 msgid "Short Grain"
 msgstr "Short Grain"
 
-#: .\rice_app\models.py:121
+#: .\rice_app\models.py:125
 msgid "Product Name"
 msgstr "Product Name"
 
-#: .\rice_app\models.py:127
+#: .\rice_app\models.py:131
 msgid "Comma-separated list of delivery regions"
 msgstr "Comma-separated list of delivery regions"
 
-#: .\rice_app\models.py:128
+#: .\rice_app\models.py:132
 msgid "Delivery Regions"
 msgstr "Delivery Regions"
 
-#: .\rice_app\models.py:141 .\templates\add_product.html:28
-#: .\templates\home.html:27
+#: .\rice_app\models.py:145 .\templates\add_product.html:28
+#: .\templates\edit_product.html:28 .\templates\home.html:27
 msgid "Rice Type"
 msgstr "Rice Type"
 
-#: .\rice_app\models.py:146 .\templates\add_product.html:34
+#: .\rice_app\models.py:150 .\templates\add_product.html:34
+#: .\templates\edit_product.html:34
 msgid "Price per KG"
 msgstr "Price per KG"
 
-#: .\rice_app\models.py:150 .\templates\add_product.html:40
+#: .\rice_app\models.py:154 .\templates\add_product.html:40
+#: .\templates\edit_product.html:40
 msgid "Location"
 msgstr "Location"
 
-#: .\rice_app\models.py:159 .\templates\add_product.html:144
-#: .\templates\home.html:112
+#: .\rice_app\models.py:163 .\templates\add_product.html:145
+#: .\templates\category.html:205 .\templates\edit_product.html:168
+#: .\templates\home.html:180 .\templates\seller_profile.html:211
 msgid "Product Video"
 msgstr "Product Video"
 
-#: .\rice_app\models.py:168
+#: .\rice_app\models.py:172
 msgid "Updated At"
 msgstr "Updated At"
 
-#: .\rice_app\models.py:172 .\rice_app\models.py:241
+#: .\rice_app\models.py:176 .\rice_app\models.py:245
 msgid "Is Active"
 msgstr "Is Active"
 
-#: .\rice_app\models.py:176
+#: .\rice_app\models.py:180
 msgid "Rice Product"
 msgstr "Rice Product"
 
-#: .\rice_app\models.py:177
+#: .\rice_app\models.py:181
 msgid "Rice Products"
 msgstr "Rice Products"
 
-#: .\rice_app\models.py:189
+#: .\rice_app\models.py:193 .\rice_app\models.py:371
 msgid "Product"
 msgstr "Product"
 
-#: .\rice_app\models.py:193
+#: .\rice_app\models.py:197
 #: .\venv\Lib\site-packages\django\db\models\fields\files.py:420
 msgid "Image"
 msgstr "Image"
 
-#: .\rice_app\models.py:197
+#: .\rice_app\models.py:201
 msgid "Uploaded At"
 msgstr "Uploaded At"
 
-#: .\rice_app\models.py:201
+#: .\rice_app\models.py:205
 msgid "Product Image"
 msgstr "Product Image"
 
-#: .\rice_app\models.py:202
+#: .\rice_app\models.py:206
 msgid "Product Images"
 msgstr "Product Images"
 
-#: .\rice_app\models.py:213
+#: .\rice_app\models.py:217
 msgid "Title"
 msgstr "Title"
 
-#: .\rice_app\models.py:233
+#: .\rice_app\models.py:237
 msgid "Video"
 msgstr "Video"
 
-#: .\rice_app\models.py:245 .\rice_app\models.py:285 .\rice_app\models.py:310
+#: .\rice_app\models.py:249 .\rice_app\models.py:289 .\rice_app\models.py:314
 msgid "Short Video"
 msgstr "Short Video"
 
-#: .\rice_app\models.py:246
+#: .\rice_app\models.py:250
 msgid "Short Videos"
 msgstr "Short Videos"
 
-#: .\rice_app\models.py:260
+#: .\rice_app\models.py:264
 msgid "Week Start"
 msgstr "Week Start"
 
-#: .\rice_app\models.py:264
+#: .\rice_app\models.py:268
 msgid "Upload Count"
 msgstr "Upload Count"
 
-#: .\rice_app\models.py:268
+#: .\rice_app\models.py:272
 msgid "Video Upload Tracker"
 msgstr "Video Upload Tracker"
 
-#: .\rice_app\models.py:269
+#: .\rice_app\models.py:273
 msgid "Video Upload Trackers"
 msgstr "Video Upload Trackers"
 
-#: .\rice_app\models.py:293
+#: .\rice_app\models.py:297
 msgid "Like"
 msgstr "Like"
 
-#: .\rice_app\models.py:294
+#: .\rice_app\models.py:298
 msgid "Likes"
 msgstr "Likes"
 
-#: .\rice_app\models.py:313
+#: .\rice_app\models.py:317 .\rice_app\models.py:405
 msgid "Content"
 msgstr "Content"
 
-#: .\rice_app\models.py:321
+#: .\rice_app\models.py:325
 msgid "Comment"
 msgstr "Comment"
 
-#: .\rice_app\models.py:322
+#: .\rice_app\models.py:326 .\templates\shorts.html:350
 msgid "Comments"
 msgstr "Comments"
 
-#: .\rice_app\models.py:334
+#: .\rice_app\models.py:338
 msgid "Subscriber"
 msgstr "Subscriber"
 
-#: .\rice_app\models.py:348
+#: .\rice_app\models.py:352
 msgid "Subscription"
 msgstr "Subscription"
 
-#: .\rice_app\models.py:349
+#: .\rice_app\models.py:353 .\templates\profile.html:230
 msgid "Subscriptions"
 msgstr "Subscriptions"
 
-# Templates
-#: .\templates\add_product.html:5
+#: .\rice_app\models.py:379
 #, fuzzy
-#| msgid "Rice Market"
-msgid "Add Product - Rice Market"
+#| msgid "Add to Favorites"
+msgid "Favorite"
+msgstr "Add to Favorites"
+
+#: .\rice_app\models.py:380 .\templates\profile.html:225
+#, fuzzy
+#| msgid "Add to Favorites"
+msgid "Favorites"
+msgstr "Add to Favorites"
+
+#: .\rice_app\models.py:392
+msgid "Sender"
+msgstr ""
+
+#: .\rice_app\models.py:398
+msgid "Recipient"
+msgstr ""
+
+#: .\rice_app\models.py:402 .\templates\contact_seller.html:62
+msgid "Subject"
+msgstr ""
+
+#: .\rice_app\models.py:409
+msgid "Is Read"
+msgstr ""
+
+#: .\rice_app\models.py:417 .\templates\contact_seller.html:70
+msgid "Message"
+msgstr ""
+
+#: .\rice_app\models.py:418 .\templates\base.html:44
+#: .\templates\messages.html:5 .\templates\messages.html:82
+#: .\venv\Lib\site-packages\django\contrib\messages\apps.py:16
+msgid "Messages"
+msgstr ""
+
+#: .\rice_project\settings.py:105
+msgid "O'zbek"
+msgstr ""
+
+#: .\rice_project\settings.py:106
+msgid "Русский"
+msgstr ""
+
+#: .\rice_project\settings.py:107
+msgid "English"
+msgstr ""
+
+#: .\templates\add_product.html:5 .\templates\add_product.html:160
+#: .\templates\base.html:116 .\templates\profile.html:71
+msgid "Add Product"
+msgstr "Add Product"
+
+# Templates
+#: .\templates\add_product.html:5 .\templates\add_short.html:5
+#: .\templates\base.html:9 .\templates\base.html:28 .\templates\base.html:167
+#: .\templates\become_seller.html:5 .\templates\category.html:5
+#: .\templates\contact_seller.html:5 .\templates\delete_product.html:5
+#: .\templates\delete_short.html:5 .\templates\edit_product.html:5
+#: .\templates\edit_short.html:5 .\templates\messages.html:5
+#: .\templates\profile.html:7 .\templates\seller_profile.html:5
+msgid "Rice Market"
 msgstr "Rice Market"
 
 #: .\templates\add_product.html:14
@@ -396,24 +465,31 @@ msgstr "Rice Market"
 msgid "Add New Product"
 msgstr "Add Product"
 
-#: .\templates\add_product.html:24
+#: .\templates\add_product.html:24 .\templates\edit_product.html:24
 msgid "Basic Information"
 msgstr ""
 
-#: .\templates\add_product.html:50
+#: .\templates\add_product.html:50 .\templates\add_short.html:40
+#: .\templates\edit_product.html:73 .\templates\edit_short.html:40
 msgid "Uzbek Translation"
 msgstr ""
 
-#: .\templates\add_product.html:78
+#: .\templates\add_product.html:78 .\templates\add_short.html:61
+#: .\templates\edit_product.html:101 .\templates\edit_short.html:61
 msgid "Russian Translation"
 msgstr ""
 
-#: .\templates\add_product.html:106
+#: .\templates\add_product.html:106 .\templates\add_short.html:82
+#: .\templates\edit_product.html:129 .\templates\edit_short.html:82
 msgid "English Translation"
 msgstr ""
 
-#: .\templates\add_product.html:106 .\templates\add_product.html:144
-#: .\templates\base.html:246 .\templates\base.html:252
+#: .\templates\add_product.html:106 .\templates\add_product.html:145
+#: .\templates\add_short.html:82 .\templates\add_short.html:106
+#: .\templates\base.html:278 .\templates\base.html:284
+#: .\templates\become_seller.html:94 .\templates\edit_product.html:129
+#: .\templates\edit_product.html:168 .\templates\edit_short.html:82
+#: .\templates\edit_short.html:106
 msgid "optional"
 msgstr "optional"
 
@@ -422,190 +498,876 @@ msgid "Media Files"
 msgstr ""
 
 #: .\templates\add_product.html:139
-msgid "Upload up to 8 high-quality images of your product"
+msgid "You can upload up to 8 images"
 msgstr ""
 
-#: .\templates\add_product.html:146
+#: .\templates\add_product.html:147
 msgid "Upload a video showcasing your product"
 msgstr ""
 
-#: .\templates\add_product.html:153
+#: .\templates\add_product.html:157 .\templates\add_short.html:118
+#: .\templates\become_seller.html:119 .\templates\delete_product.html:35
+#: .\templates\delete_short.html:54 .\templates\edit_product.html:185
+#: .\templates\edit_short.html:118 .\templates\profile.html:306
 msgid "Cancel"
 msgstr ""
 
-#: .\templates\add_product.html:156 .\templates\base.html:96
-msgid "Add Product"
-msgstr "Add Product"
+#: .\templates\add_product.html:202 .\templates\edit_product.html:273
+msgid "Only the first 8 images will be uploaded."
+msgstr ""
 
-# Templates
-#: .\templates\base.html:8 .\templates\base.html:33 .\templates\base.html:147
-msgid "Rice Market"
-msgstr "Rice Market"
+#: .\templates\add_product.html:218 .\templates\add_short.html:145
+#: .\templates\edit_short.html:145
+msgid "Please select a valid video file."
+msgstr ""
 
-#: .\templates\base.html:23
-msgid "Rice Market - Buy and sell rice products"
-msgstr "Rice Market - Buy and sell rice products"
+#: .\templates\add_product.html:228 .\templates\add_short.html:159
+#: .\templates\edit_short.html:159
+#, fuzzy
+#| msgid "Description"
+msgid "Duration:"
+msgstr "Description"
 
-#: .\templates\base.html:41 .\templates\base.html:154
+#: .\templates\add_short.html:5 .\templates\add_short.html:14
+#: .\templates\edit_short.html:5 .\templates\edit_short.html:14
+#, fuzzy
+#| msgid "Short Video"
+msgid "Edit Short Video"
+msgstr "Short Video"
+
+#: .\templates\add_short.html:25 .\templates\edit_short.html:25
+#, fuzzy
+#| msgid "Short Video"
+msgid "Current Video"
+msgstr "Short Video"
+
+#: .\templates\add_short.html:29 .\templates\category.html:209
+#: .\templates\edit_short.html:29 .\templates\home.html:184
+#: .\templates\seller_profile.html:215
+msgid "Your browser does not support the video tag."
+msgstr "Your browser does not support the video tag."
+
+#: .\templates\add_short.html:102 .\templates\edit_short.html:102
+msgid "Replace Video"
+msgstr ""
+
+#: .\templates\add_short.html:106 .\templates\edit_short.html:106
+#, fuzzy
+#| msgid "Video"
+msgid "New Video"
+msgstr "Video"
+
+#: .\templates\add_short.html:108 .\templates\edit_short.html:108
+msgid "Leave empty to keep current video. Max 20 seconds."
+msgstr ""
+
+#: .\templates\add_short.html:121 .\templates\edit_short.html:121
+#, fuzzy
+#| msgid "Updated At"
+msgid "Update Short"
+msgstr "Updated At"
+
+#: .\templates\add_short.html:157 .\templates\edit_short.html:157
+msgid "Video is longer than 20 seconds"
+msgstr ""
+
+#: .\templates\base.html:36 .\templates\base.html:174
+#: .\templates\category.html:18
 msgid "Home"
 msgstr "Home"
 
-#: .\templates\base.html:44 .\templates\base.html:157
+#: .\templates\base.html:39 .\templates\base.html:177 .\templates\home.html:332
+#: .\templates\profile.html:86 .\templates\seller_profile.html:94
+#: .\templates\seller_profile.html:123
 msgid "Shorts"
 msgstr "Shorts"
 
-#: .\templates\base.html:92
+#: .\templates\base.html:112 .\templates\profile.html:7
 msgid "My Profile"
 msgstr "My Profile"
 
-#: .\templates\base.html:99
+#: .\templates\base.html:119 .\templates\profile.html:74
 msgid "Add Short"
 msgstr "Add Short"
 
-#: .\templates\base.html:103
+#: .\templates\base.html:123 .\templates\become_seller.html:5
+#: .\templates\become_seller.html:14 .\templates\profile.html:52
 msgid "Become a Seller"
 msgstr "Become a Seller"
 
-#: .\templates\base.html:108
+#: .\templates\base.html:128
 msgid "Logout"
 msgstr "Logout"
 
-#: .\templates\base.html:114 .\templates\base.html:184
-#: .\templates\base.html:205
+#: .\templates\base.html:134 .\templates\base.html:204
+#: .\templates\base.html:225
 msgid "Login"
 msgstr "Login"
 
-#: .\templates\base.html:117 .\templates\base.html:219
-#: .\templates\base.html:258
+#: .\templates\base.html:137 .\templates\base.html:239
+#: .\templates\base.html:291
 msgid "Register"
 msgstr "Register"
 
-#: .\templates\base.html:148
+#: .\templates\base.html:168
 msgid "The best place to buy and sell rice products."
 msgstr "The best place to buy and sell rice products."
 
-#: .\templates\base.html:151
+#: .\templates\base.html:171
 msgid "Quick Links"
 msgstr "Quick Links"
 
-#: .\templates\base.html:162
+#: .\templates\base.html:182 .\templates\category.html:119
+#: .\templates\category.html:150 .\templates\contact_seller.html:5
+#: .\templates\home.html:95 .\templates\home.html:126
+#: .\templates\seller_profile.html:68
 msgid "Contact"
 msgstr "Contact"
 
-#: .\templates\base.html:172
+#: .\templates\base.html:192
 msgid "Rice Market. All rights reserved."
 msgstr "Rice Market. All rights reserved."
 
-#: .\templates\base.html:193 .\templates\base.html:228
+#: .\templates\base.html:213 .\templates\base.html:248
 msgid "Username"
 msgstr "Username"
 
-#: .\templates\base.html:199 .\templates\base.html:240
+#: .\templates\base.html:219 .\templates\base.html:266
 msgid "Password"
 msgstr "Password"
 
-#: .\templates\base.html:234
+#: .\templates\base.html:252
+msgid "Username must be 3-30 characters long"
+msgstr ""
+
+#: .\templates\base.html:257 .\templates\profile.html:282
 msgid "Email"
 msgstr "Email"
 
-#: .\templates\base.html:246
+#: .\templates\base.html:261
+msgid "Please enter a valid email address"
+msgstr ""
+
+#: .\templates\base.html:270
+msgid "Password must be at least 6 characters long"
+msgstr ""
+
+#: .\templates\base.html:273
+msgid "Password must be at least 6 characters"
+msgstr ""
+
+#: .\templates\base.html:278 .\templates\profile.html:287
 msgid "Phone"
 msgstr "Phone"
 
-#: .\templates\home.html:6
+#: .\templates\become_seller.html:18
+msgid ""
+"Join our marketplace and start selling your rice products to customers "
+"worldwide."
+msgstr ""
+
+#: .\templates\become_seller.html:26
+msgid "Contact Information"
+msgstr ""
+
+#: .\templates\become_seller.html:40
+#, fuzzy
+#| msgid "Business Name"
+msgid "Business Information (Uzbek)"
+msgstr "Business Name"
+
+#: .\templates\become_seller.html:67
+#, fuzzy
+#| msgid "Business Name"
+msgid "Business Information (Russian)"
+msgstr "Business Name"
+
+#: .\templates\become_seller.html:94
+#, fuzzy
+#| msgid "Business Name"
+msgid "Business Information (English)"
+msgstr "Business Name"
+
+#: .\templates\become_seller.html:122
+#, fuzzy
+#| msgid "Subscription"
+msgid "Submit Application"
+msgstr "Subscription"
+
+#: .\templates\category.html:26 .\templates\home.html:20
+msgid "Search products..."
+msgstr "Search products..."
+
+#: .\templates\category.html:40
+msgid "About"
+msgstr ""
+
+#: .\templates\category.html:43
+msgid ""
+"Basmati rice is a long-grain rice known for its fragrance and delicate "
+"flavor. It's perfect for pilaf and biryani dishes."
+msgstr ""
+
+#: .\templates\category.html:45
+msgid ""
+"Jasmine rice is aromatic with a subtle floral scent. It's commonly used in "
+"Southeast Asian cuisine."
+msgstr ""
+
+#: .\templates\category.html:47
+msgid ""
+"Brown rice is a whole grain rice with the inedible outer hull removed. It's "
+"more nutritious than white rice."
+msgstr ""
+
+#: .\templates\category.html:49
+msgid ""
+"White rice is milled rice that has had its husk, bran, and germ removed. "
+"It's the most commonly consumed form of rice."
+msgstr ""
+
+#: .\templates\category.html:51
+msgid ""
+"Wild rice is actually not rice but a species of grass. It has a chewy "
+"texture and nutty flavor."
+msgstr ""
+
+#: .\templates\category.html:53
+msgid ""
+"Arborio rice is short-grain rice with high starch content, perfect for "
+"making risotto."
+msgstr ""
+
+#: .\templates\category.html:55
+msgid ""
+"Sushi rice is short-grain Japanese rice that becomes sticky when cooked, "
+"ideal for making sushi."
+msgstr ""
+
+#: .\templates\category.html:57
+msgid "Long-grain rice has a firm, dry texture and stays separate when cooked."
+msgstr ""
+
+#: .\templates\category.html:59
+msgid ""
+"Short-grain rice is short and plump with a high starch content, making it "
+"sticky when cooked."
+msgstr ""
+
+#: .\templates\category.html:61
+msgid "Explore our selection of quality rice products in this category."
+msgstr ""
+
+#: .\templates\category.html:76 .\templates\profile.html:82
+#: .\templates\seller_profile.html:85 .\templates\seller_profile.html:116
+#, fuzzy
+#| msgid "Product"
+msgid "Products"
+msgstr "Product"
+
+#: .\templates\category.html:78
+#, fuzzy
+#| msgid "No products found"
+msgid "products found"
+msgstr "No products found"
+
+#: .\templates\category.html:106 .\templates\home.html:82
+msgid "Remove from favorites"
+msgstr ""
+
+#: .\templates\category.html:106 .\templates\home.html:82
+#, fuzzy
+#| msgid "Add to Favorites"
+msgid "Add to favorites"
+msgstr "Add to Favorites"
+
+#: .\templates\category.html:115 .\templates\home.html:91
+#: .\templates\seller_profile.html:149
+msgid "View Details"
+msgstr "View Details"
+
+#: .\templates\category.html:130 .\templates\category.html:221
+#: .\templates\delete_product.html:23 .\templates\home.html:106
+#: .\templates\home.html:196 .\templates\profile.html:128
+#: .\templates\seller_profile.html:165 .\templates\seller_profile.html:224
+msgid "per kg"
+msgstr "per kg"
+
+#: .\templates\category.html:146 .\templates\home.html:122
+#, fuzzy
+#| msgid "View Details"
+msgid "Details"
+msgstr "View Details"
+
+#: .\templates\category.html:198 .\templates\home.html:173
+msgid "No images available"
+msgstr ""
+
+#: .\templates\category.html:227 .\templates\home.html:202
+#, fuzzy
+#| msgid "Product Image"
+msgid "Product Information"
+msgstr "Product Image"
+
+#: .\templates\category.html:231 .\templates\home.html:206
+#: .\templates\seller_profile.html:228
+msgid "Type:"
+msgstr "Type:"
+
+#: .\templates\category.html:237 .\templates\home.html:212
+#: .\templates\seller_profile.html:232
+msgid "Location:"
+msgstr "Location:"
+
+#: .\templates\category.html:243 .\templates\home.html:218
+#, fuzzy
+#| msgid "Delivery Regions:"
+msgid "Delivery:"
+msgstr "Delivery Regions:"
+
+#: .\templates\category.html:249 .\templates\home.html:224
+msgid "Seller:"
+msgstr "Seller:"
+
+#: .\templates\category.html:268 .\templates\home.html:243
+#: .\templates\seller_profile.html:249
+msgid "Contact Seller"
+msgstr "Contact Seller"
+
+#: .\templates\category.html:272 .\templates\home.html:247
+#: .\templates\seller_profile.html:253
+#, fuzzy
+#| msgid "Add to Favorites"
+msgid "Remove from Favorites"
+msgstr "Add to Favorites"
+
+#: .\templates\category.html:272 .\templates\home.html:247
+#: .\templates\seller_profile.html:253
+msgid "Add to Favorites"
+msgstr "Add to Favorites"
+
+#: .\templates\category.html:278 .\templates\home.html:253
+#, fuzzy
+#| msgid "Contact Seller"
+msgid "Login to Contact Seller"
+msgstr "Contact Seller"
+
+#: .\templates\category.html:296
+#, fuzzy
+#| msgid "No products found"
+msgid "No products found in this category"
+msgstr "No products found"
+
+#: .\templates\category.html:297
+msgid "Try checking out other categories or come back later."
+msgstr ""
+
+#: .\templates\category.html:299
+msgid "Back to Home"
+msgstr ""
+
+#: .\templates\category.html:307 .\templates\home.html:284
+msgid "Page navigation"
+msgstr "Page navigation"
+
+#: .\templates\category.html:312 .\templates\home.html:289
+msgid "First"
+msgstr "First"
+
+#: .\templates\category.html:317 .\templates\home.html:294
+msgid "Previous"
+msgstr "Previous"
+
+#: .\templates\category.html:337 .\templates\home.html:314
+msgid "Next"
+msgstr "Next"
+
+#: .\templates\category.html:342 .\templates\home.html:319
+msgid "Last"
+msgstr "Last"
+
+#: .\templates\contact_seller.html:43 .\templates\messages.html:77
+#, fuzzy
+#| msgid "My Profile"
+msgid "View Profile"
+msgstr "My Profile"
+
+#: .\templates\contact_seller.html:53
+msgid "Send Message to"
+msgstr ""
+
+#: .\templates\contact_seller.html:65
+msgid "Enter message subject..."
+msgstr ""
+
+#: .\templates\contact_seller.html:73
+msgid "Write your message here..."
+msgstr ""
+
+#: .\templates\contact_seller.html:74
+msgid "Be specific about your inquiry to get a better response."
+msgstr ""
+
+#: .\templates\contact_seller.html:79
+msgid "Quick Templates"
+msgstr ""
+
+#: .\templates\contact_seller.html:83
+msgid ""
+"Hello! I am interested in your rice products. Could you please provide more "
+"information about pricing and availability?"
+msgstr ""
+
+#: .\templates\contact_seller.html:84
+#, fuzzy
+#| msgid "Product Image"
+msgid "Product Inquiry"
+msgstr "Product Image"
+
+#: .\templates\contact_seller.html:87
+msgid ""
+"Hi! I would like to know about your delivery options and minimum order "
+"quantities."
+msgstr ""
+
+#: .\templates\contact_seller.html:88
+#, fuzzy
+#| msgid "Delivery Regions"
+msgid "Delivery Info"
+msgstr "Delivery Regions"
+
+#: .\templates\contact_seller.html:91
+msgid ""
+"Hello! Can you provide samples of your rice products? I am interested in "
+"bulk purchasing."
+msgstr ""
+
+#: .\templates\contact_seller.html:92
+msgid "Bulk Order"
+msgstr ""
+
+#: .\templates\contact_seller.html:99
+msgid "Send Message"
+msgstr ""
+
+#: .\templates\contact_seller.html:102
+#, fuzzy
+#| msgid "My Profile"
+msgid "Back to Profile"
+msgstr "My Profile"
+
+#: .\templates\contact_seller.html:112
+#, fuzzy
+#| msgid "Contact"
+msgid "Contact Tips"
+msgstr "Contact"
+
+#: .\templates\contact_seller.html:115
+msgid "Be clear and specific about your requirements"
+msgstr ""
+
+#: .\templates\contact_seller.html:116
+msgid "Include quantity and delivery location if applicable"
+msgstr ""
+
+#: .\templates\contact_seller.html:117
+msgid "Ask about payment methods and terms"
+msgstr ""
+
+#: .\templates\contact_seller.html:118
+msgid "Request product samples for quality verification"
+msgstr ""
+
+#: .\templates\contact_seller.html:145
+#, fuzzy
+#| msgid "Pending"
+msgid "Sending..."
+msgstr "Pending"
+
+#: .\templates\delete_product.html:5 .\templates\delete_product.html:14
+#: .\templates\delete_product.html:38
+#, fuzzy
+#| msgid "Rice Product"
+msgid "Delete Product"
+msgstr "Rice Product"
+
+#: .\templates\delete_product.html:28
+msgid "Warning!"
+msgstr ""
+
+#: .\templates\delete_product.html:28
+msgid ""
+"This action cannot be undone. Are you sure you want to delete this product?"
+msgstr ""
+
+#: .\templates\delete_short.html:5 .\templates\delete_short.html:14
+#, fuzzy
+#| msgid "Short Video"
+msgid "Delete Short Video"
+msgstr "Short Video"
+
+#: .\templates\delete_short.html:20
+msgid "Are you sure?"
+msgstr ""
+
+#: .\templates\delete_short.html:21
+msgid ""
+"This action cannot be undone. The short video will be permanently deleted."
+msgstr ""
+
+#: .\templates\delete_short.html:57
+msgid "Delete Short"
+msgstr ""
+
+#: .\templates\edit_product.html:5 .\templates\edit_product.html:14
+#, fuzzy
+#| msgid "Add Product"
+msgid "Edit Product"
+msgstr "Add Product"
+
+#: .\templates\edit_product.html:50
+#, fuzzy
+#| msgid "Product Images"
+msgid "Current Images"
+msgstr "Product Images"
+
+#: .\templates\edit_product.html:58
+#, fuzzy
+#| msgid "Profile Image"
+msgid "Delete Image"
+msgstr "Profile Image"
+
+#: .\templates\edit_product.html:156
+#, fuzzy
+#| msgid "Add Product"
+msgid "Add New Media"
+msgstr "Add Product"
+
+#: .\templates\edit_product.html:162
+msgid "Add more images (up to 8 total)"
+msgstr ""
+
+#: .\templates\edit_product.html:170
+msgid "Replace current video"
+msgstr ""
+
+#: .\templates\edit_product.html:173
+msgid "Current video:"
+msgstr ""
+
+#: .\templates\edit_product.html:188
+#, fuzzy
+#| msgid "Add Product"
+msgid "Update Product"
+msgstr "Add Product"
+
+#: .\templates\edit_product.html:207
+msgid "Are you sure you want to delete this image?"
+msgstr ""
+
+#: .\templates\edit_product.html:223
+msgid "Image deleted successfully!"
+msgstr ""
+
+#: .\templates\edit_product.html:233
+msgid "Error deleting image:"
+msgstr ""
+
+#: .\templates\edit_product.html:238
+msgid "An error occurred while deleting the image."
+msgstr ""
+
+#: .\templates\home.html:5
 msgid "Rice Market - Home"
 msgstr "Rice Market - Home"
 
-#: .\templates\home.html:12
+#: .\templates\home.html:13
 msgid "Welcome to Rice Market"
 msgstr "Welcome to Rice Market"
 
-#: .\templates\home.html:13
+#: .\templates\home.html:14
 msgid "Find the best rice products from sellers around the world."
 msgstr "Find the best rice products from sellers around the world."
-
-#: .\templates\home.html:20
-msgid "Search products..."
-msgstr "Search products..."
 
 #: .\templates\home.html:29
 msgid "All Types"
 msgstr "All Types"
 
-#: .\templates\home.html:36
-msgid "Filter"
+#: .\templates\home.html:37
+#, fuzzy
+#| msgid "Filter"
+msgid "Apply Filters"
 msgstr "Filter"
 
-#: .\templates\home.html:58 .\templates\home.html:122
-msgid "per kg"
-msgstr "per kg"
+#: .\templates\home.html:48
+#, fuzzy
+#| msgid "Rice Products"
+msgid "Featured Products"
+msgstr "Rice Products"
 
-#: .\templates\home.html:69
-msgid "View Details"
-msgstr "View Details"
+#: .\templates\home.html:51
+#, fuzzy
+#| msgid "No products found"
+msgid "results found"
+msgstr "No products found"
 
-#: .\templates\home.html:115
-msgid "Your browser does not support the video tag."
-msgstr "Your browser does not support the video tag."
+#: .\templates\home.html:53
+#, fuzzy
+#| msgid "Product Name"
+msgid "products available"
+msgstr "Product Name"
 
-#: .\templates\home.html:123
-msgid "Type:"
-msgstr "Type:"
-
-#: .\templates\home.html:124
-msgid "Location:"
-msgstr "Location:"
-
-#: .\templates\home.html:125
-msgid "Delivery Regions:"
-msgstr "Delivery Regions:"
-
-#: .\templates\home.html:126
-msgid "Seller:"
-msgstr "Seller:"
-
-#: .\templates\home.html:134
-msgid "Contact Seller"
-msgstr "Contact Seller"
-
-#: .\templates\home.html:135
-msgid "Add to Favorites"
-msgstr "Add to Favorites"
-
-#: .\templates\home.html:146
+#: .\templates\home.html:271
 msgid "No products found"
 msgstr "No products found"
 
-#: .\templates\home.html:147
+#: .\templates\home.html:272
 msgid "Try adjusting your search or filter criteria."
 msgstr "Try adjusting your search or filter criteria."
 
-#: .\templates\home.html:149
+#: .\templates\home.html:275 .\templates\profile.html:151
 msgid "Add Your First Product"
 msgstr "Add Your First Product"
 
-#: .\templates\home.html:157
-msgid "Page navigation"
-msgstr "Page navigation"
+#: .\templates\messages.html:13
+msgid "Conversations"
+msgstr ""
 
-#: .\templates\home.html:161
-msgid "First"
-msgstr "First"
+#: .\templates\messages.html:46
+msgid "No conversations yet"
+msgstr ""
 
-#: .\templates\home.html:164
-msgid "Previous"
-msgstr "Previous"
+#: .\templates\messages.html:106
+msgid "No messages yet. Start a conversation!"
+msgstr ""
 
-#: .\templates\home.html:182
-msgid "Next"
-msgstr "Next"
+#: .\templates\messages.html:116
+#, fuzzy
+#| msgid "optional"
+msgid "Subject (optional)"
+msgstr "optional"
 
-#: .\templates\home.html:185
-msgid "Last"
-msgstr "Last"
+#: .\templates\messages.html:119
+msgid "Type your message..."
+msgstr ""
 
-#: .\venv\Lib\site-packages\django\contrib\messages\apps.py:16
-msgid "Messages"
+#: .\templates\messages.html:129
+msgid "Select a conversation to view messages"
+msgstr ""
+
+#: .\templates\profile.html:44 .\templates\profile.html:273
+#, fuzzy
+#| msgid "My Profile"
+msgid "Edit Profile"
+msgstr "My Profile"
+
+#: .\templates\profile.html:53
+msgid "Want to sell your rice products? Apply to become a seller today!"
+msgstr ""
+
+#: .\templates\profile.html:55
+msgid "Apply Now"
+msgstr ""
+
+#: .\templates\profile.html:68
+msgid "Seller Dashboard"
+msgstr ""
+
+#: .\templates\profile.html:90 .\templates\seller_profile.html:103
+#, fuzzy
+#| msgid "Subscriber"
+msgid "Subscribers"
+msgstr "Subscriber"
+
+#: .\templates\profile.html:100
+#, fuzzy
+#| msgid "Product"
+msgid "My Products"
+msgstr "Product"
+
+#: .\templates\profile.html:105
+#, fuzzy
+#| msgid "Shorts"
+msgid "My Shorts"
+msgstr "Shorts"
+
+#: .\templates\profile.html:130
+msgid "Added"
+msgstr ""
+
+#: .\templates\profile.html:136
+msgid "Edit"
+msgstr ""
+
+#: .\templates\profile.html:139 .\templates\profile.html:196
+#: .\venv\Lib\site-packages\django\forms\formsets.py:499
+msgid "Delete"
+msgstr ""
+
+#: .\templates\profile.html:148
+#, fuzzy
+#| msgid "No products found"
+msgid "No products yet"
+msgstr "No products found"
+
+#: .\templates\profile.html:149
+msgid "You haven't added any products yet."
+msgstr ""
+
+#: .\templates\profile.html:193 .\templates\seller_profile.html:311
+msgid "Watch"
+msgstr ""
+
+#: .\templates\profile.html:205
+msgid "No shorts yet"
+msgstr ""
+
+#: .\templates\profile.html:206
+msgid "You haven't uploaded any short videos yet."
+msgstr ""
+
+#: .\templates\profile.html:208
+#, fuzzy
+#| msgid "Add Your First Product"
+msgid "Add Your First Short"
+msgstr "Add Your First Product"
+
+#: .\templates\profile.html:219
+msgid "My Dashboard"
+msgstr ""
+
+#: .\templates\profile.html:240
+#, fuzzy
+#| msgid "Add to Favorites"
+msgid "No favorites yet"
+msgstr "Add to Favorites"
+
+#: .\templates\profile.html:241
+msgid "You haven't added any products to your favorites yet."
+msgstr ""
+
+#: .\templates\profile.html:243
+#, fuzzy
+#| msgid "Rice Products"
+msgid "Browse Products"
+msgstr "Rice Products"
+
+#: .\templates\profile.html:252
+#, fuzzy
+#| msgid "Subscriptions"
+msgid "No subscriptions yet"
+msgstr "Subscriptions"
+
+#: .\templates\profile.html:253
+msgid "You haven't subscribed to any sellers yet."
+msgstr ""
+
+#: .\templates\profile.html:255
+#, fuzzy
+#| msgid "Become a Seller"
+msgid "Discover Sellers"
+msgstr "Become a Seller"
+
+#: .\templates\profile.html:300
+msgid "Leave empty to keep current image"
+msgstr ""
+
+#: .\templates\profile.html:309
+msgid "Save Changes"
+msgstr ""
+
+#: .\templates\profile.html:320
+msgid "Are you sure you want to delete"
+msgstr ""
+
+#: .\templates\profile.html:320
+msgid "This action cannot be undone."
+msgstr ""
+
+#: .\templates\seller_profile.html:33
+msgid "Joined"
+msgstr ""
+
+#: .\templates\seller_profile.html:65
+#, fuzzy
+#| msgid "Subscriber"
+msgid "Subscribed"
+msgstr "Subscriber"
+
+#: .\templates\seller_profile.html:65
+#, fuzzy
+#| msgid "Subscriber"
+msgid "Subscribe"
+msgstr "Subscriber"
+
+#: .\templates\seller_profile.html:236
+msgid "Delivery Regions:"
+msgstr "Delivery Regions:"
+
+#: .\templates\seller_profile.html:271
+#, fuzzy
+#| msgid "No products found"
+msgid "No products available"
+msgstr "No products found"
+
+#: .\templates\seller_profile.html:272
+msgid "This seller hasn't added any products yet."
+msgstr ""
+
+#: .\templates\seller_profile.html:323 .\templates\shorts.html:371
+msgid "No shorts available"
+msgstr ""
+
+#: .\templates\seller_profile.html:324
+msgid "This seller hasn't uploaded any short videos yet."
+msgstr ""
+
+#: .\templates\shorts.html:6
+#, fuzzy
+#| msgid "Shorts"
+msgid "Rice Shorts"
+msgstr "Shorts"
+
+#: .\templates\shorts.html:344
+msgid "Share"
+msgstr ""
+
+#: .\templates\shorts.html:362
+msgid "Add a comment..."
+msgstr ""
+
+#: .\templates\shorts.html:363
+msgid "Post"
+msgstr ""
+
+#: .\templates\shorts.html:372
+msgid "Be the first to upload a short video!"
+msgstr ""
+
+#: .\templates\shorts.html:374
+#, fuzzy
+#| msgid "Upload Count"
+msgid "Upload a Short"
+msgstr "Upload Count"
+
+#: .\templates\shorts.html:450
+msgid "Please log in to like videos"
+msgstr ""
+
+#: .\templates\shorts.html:532
+msgid "Please log in to comment"
+msgstr ""
+
+#: .\templates\shorts.html:542
+msgid "Loading comments..."
+msgstr ""
+
+#: .\templates\shorts.html:551
+msgid "No comments yet. Be the first to comment!"
+msgstr ""
+
+#: .\templates\shorts.html:566
+msgid "Failed to load comments"
 msgstr ""
 
 #: .\venv\Lib\site-packages\django\contrib\sitemaps\apps.py:8
@@ -1200,10 +1962,6 @@ msgstr[1] ""
 #: .\venv\Lib\site-packages\django\forms\formsets.py:484
 #: .\venv\Lib\site-packages\django\forms\formsets.py:491
 msgid "Order"
-msgstr ""
-
-#: .\venv\Lib\site-packages\django\forms\formsets.py:499
-msgid "Delete"
 msgstr ""
 
 #: .\venv\Lib\site-packages\django\forms\models.py:901
@@ -1843,3 +2601,12 @@ msgstr ""
 #: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:236
 msgid "Connect, get help, or contribute"
 msgstr ""
+
+# Templates
+#, fuzzy
+#~| msgid "Rice Market"
+#~ msgid "Add Product - Rice Market"
+#~ msgstr "Rice Market"
+
+#~ msgid "Rice Market - Buy and sell rice products"
+#~ msgstr "Rice Market - Buy and sell rice products"
