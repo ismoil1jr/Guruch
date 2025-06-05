@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load i18n %}
+{% load parler_tags %}
+{% load language_tags %}
 
 {% block title %}{% trans "My Profile" %} - {% trans "Rice Market" %}{% endblock %}
 
@@ -8,75 +10,49 @@
 <div class="container mt-4">
     <div class="row">
         <!-- Profile Sidebar -->
-        <div class="col-lg-4 col-md-5 mb-4">
-            <div class="card profile-card shadow-sm">
+        <div class="col-md-4 mb-4">
+            <div class="card">
                 <div class="card-body text-center">
-                    <div class="profile-avatar-container mb-3">
-                        {% if user.profile_image %}
-                        <img src="{{ user.profile_image.url }}" alt="{{ user.username }}" class="profile-avatar">
-                        {% else %}
-                        <div class="profile-avatar profile-avatar-placeholder">
-                            <i class="fas fa-user fa-3x text-muted"></i>
-                        </div>
-                        {% endif %}
+                    {% if user.profile_image %}
+                    <img src="{{ user.profile_image.url }}" alt="{{ user.username }}" class="profile-avatar mb-3">
+                    {% else %}
+                    <div class="profile-avatar d-flex align-items-center justify-content-center bg-light mx-auto mb-3">
+                        <i class="fas fa-user fa-3x text-muted"></i>
                     </div>
+                    {% endif %}
                     
-                    <h3 class="profile-username">{{ user.username }}</h3>
-                    <div class="profile-badge mb-3">
+                    <h3>{{ user.username }}</h3>
+                    <p class="text-muted">
                         {% if user.user_type == 'seller' %}
-                        <span class="badge bg-success fs-6">
-                            <i class="fas fa-store me-1"></i>{% trans "Seller" %}
-                        </span>
+                        <span class="badge bg-success">{% trans "Seller" %}</span>
                         {% elif user.user_type == 'admin' %}
-                        <span class="badge bg-danger fs-6">
-                            <i class="fas fa-crown me-1"></i>{% trans "Admin" %}
-                        </span>
+                        <span class="badge bg-danger">{% trans "Admin" %}</span>
                         {% else %}
-                        <span class="badge bg-primary fs-6">
-                            <i class="fas fa-user me-1"></i>{% trans "Buyer" %}
-                        </span>
+                        <span class="badge bg-primary">{% trans "Buyer" %}</span>
                         {% endif %}
-                    </div>
+                    </p>
                     
-                    <div class="profile-info text-start">
-                        <div class="info-item">
-                            <i class="fas fa-envelope text-primary me-2"></i>
-                            <span>{{ user.email }}</span>
-                        </div>
-                        {% if user.phone %}
-                        <div class="info-item">
-                            <i class="fas fa-phone text-success me-2"></i>
-                            <span>{{ user.phone }}</span>
-                        </div>
-                        {% endif %}
-                        {% if user.address %}
-                        <div class="info-item">
-                            <i class="fas fa-map-marker-alt text-danger me-2"></i>
-                            <span>{{ user.address }}</span>
-                        </div>
-                        {% endif %}
-                        <div class="info-item">
-                            <i class="fas fa-calendar text-info me-2"></i>
-                            <span>{% trans "Joined" %} {{ user.date_joined|date:"M Y" }}</span>
-                        </div>
-                    </div>
+                    <p><i class="fas fa-envelope me-2"></i> {{ user.email }}</p>
+                    {% if user.phone %}
+                    <p><i class="fas fa-phone me-2"></i> {{ user.phone }}</p>
+                    {% endif %}
+                    {% if user.address %}
+                    <p><i class="fas fa-map-marker-alt me-2"></i> {{ user.address }}</p>
+                    {% endif %}
                     
-                    <button class="btn btn-outline-primary w-100 mt-3" data-bs-toggle="modal" data-bs-target="#editProfileModal">
-                        <i class="fas fa-edit me-2"></i>{% trans "Edit Profile" %}
+                    <button class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                        <i class="fas fa-edit me-1"></i> {% trans "Edit Profile" %}
                     </button>
                 </div>
             </div>
             
             {% if user.user_type == 'buyer' %}
-            <div class="card mt-4 seller-promotion-card">
-                <div class="card-body text-center">
-                    <div class="seller-promo-icon mb-3">
-                        <i class="fas fa-store fa-3x text-success"></i>
-                    </div>
+            <div class="card mt-4">
+                <div class="card-body">
                     <h5 class="card-title">{% trans "Become a Seller" %}</h5>
-                    <p class="card-text text-muted">{% trans "Want to sell your rice products? Apply to become a seller today!" %}</p>
+                    <p class="card-text">{% trans "Want to sell your rice products? Apply to become a seller today!" %}</p>
                     <a href="{% url 'become_seller' %}" class="btn btn-success w-100">
-                        <i class="fas fa-rocket me-2"></i>{% trans "Apply Now" %}
+                        <i class="fas fa-store me-1"></i> {% trans "Apply Now" %}
                     </a>
                 </div>
             </div>
@@ -84,335 +60,201 @@
         </div>
         
         <!-- Main Content -->
-        <div class="col-lg-8 col-md-7">
+        <div class="col-md-8">
             {% if user.user_type == 'seller' %}
             <!-- Seller Dashboard -->
-            <div class="card dashboard-card mb-4">
-                <div class="card-header dashboard-header">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0">
-                            <i class="fas fa-chart-line me-2"></i>{% trans "Seller Dashboard" %}
-                        </h5>
-                        <div class="dashboard-actions">
-                            <a href="{% url 'add_product' %}" class="btn btn-sm btn-primary me-2">
-                                <i class="fas fa-plus me-1"></i>{% trans "Add Product" %}
-                            </a>
-                            <a href="{% url 'add_short' %}" class="btn btn-sm btn-outline-primary">
-                                <i class="fas fa-video me-1"></i>{% trans "Add Short" %}
-                            </a>
-                        </div>
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">{% trans "Seller Dashboard" %}</h5>
+                    <div>
+                        <a href="{% url 'add_product' %}" class="btn btn-sm btn-primary me-2">
+                            <i class="fas fa-plus me-1"></i> {% trans "Add Product" %}
+                        </a>
+                        <a href="{% url 'add_short' %}" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-video me-1"></i> {% trans "Add Short" %}
+                        </a>
                     </div>
                 </div>
                 <div class="card-body">
-                    <div class="row stats-row">
+                    <div class="row text-center">
                         <div class="col-4">
-                            <div class="stat-item">
-                                <div class="stat-icon">
-                                    <i class="fas fa-seedling"></i>
-                                </div>
-                                <div class="stat-value">{{ products.count }}</div>
-                                <div class="stat-label">{% trans "Products" %}</div>
-                            </div>
+                            <div class="stat-value">{{ products.count }}</div>
+                            <div class="stat-label">{% trans "Products" %}</div>
                         </div>
                         <div class="col-4">
-                            <div class="stat-item">
-                                <div class="stat-icon">
-                                    <i class="fas fa-video"></i>
-                                </div>
-                                <div class="stat-value">{{ shorts.count }}</div>
-                                <div class="stat-label">{% trans "Shorts" %}</div>
-                            </div>
+                            <div class="stat-value">{{ shorts.count }}</div>
+                            <div class="stat-label">{% trans "Shorts" %}</div>
                         </div>
                         <div class="col-4">
-                            <div class="stat-item">
-                                <div class="stat-icon">
-                                    <i class="fas fa-users"></i>
-                                </div>
-                                <div class="stat-value">{{ subscriber_count }}</div>
-                                <div class="stat-label">{% trans "Subscribers" %}</div>
-                            </div>
+                            <div class="stat-value">{{ subscriber_count }}</div>
+                            <div class="stat-label">{% trans "Subscribers" %}</div>
                         </div>
                     </div>
                 </div>
             </div>
             
             <!-- Products and Shorts Tabs -->
-            <div class="card content-tabs-card">
-                <div class="card-header p-0">
-                    <ul class="nav nav-tabs card-header-tabs" id="myTab" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="products-tab" data-bs-toggle="tab" data-bs-target="#products" type="button" role="tab">
-                                <i class="fas fa-seedling me-2"></i>{% trans "My Products" %}
-                                <span class="badge bg-primary ms-1">{{ products.count }}</span>
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="shorts-tab" data-bs-toggle="tab" data-bs-target="#shorts" type="button" role="tab">
-                                <i class="fas fa-video me-2"></i>{% trans "My Shorts" %}
-                                <span class="badge bg-primary ms-1">{{ shorts.count }}</span>
-                            </button>
-                        </li>
-                    </ul>
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="products-tab" data-bs-toggle="tab" data-bs-target="#products" type="button" role="tab">
+                        <i class="fas fa-seedling me-1"></i> {% trans "My Products" %}
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="shorts-tab" data-bs-toggle="tab" data-bs-target="#shorts" type="button" role="tab">
+                        <i class="fas fa-video me-1"></i> {% trans "My Shorts" %}
+                    </button>
+                </li>
+            </ul>
+            
+            <div class="tab-content mt-3" id="myTabContent">
+                <!-- Products Tab -->
+                <div class="tab-pane fade show active" id="products" role="tabpanel">
+                    <div class="row">
+                        {% for product in products %}
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                {% if product.images.all %}
+                                <img src="{{ product.images.first.image.url }}" class="card-img-top" style="height: 180px; object-fit: cover;" alt="{{ product.safe_translation_getter.name|default:product.name }}">
+                                {% else %}
+                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 180px;">
+                                    <i class="fas fa-seedling fa-3x text-muted"></i>
+                                </div>
+                                {% endif %}
+                                
+                                <div class="card-body">
+                                    <span class="rice-type-badge mb-2 d-inline-block">{{ product.get_rice_type_display }}</span>
+                                    <h5 class="card-title">{{ product.safe_translation_getter.name|default:product.name }}</h5>
+                                    <p class="product-price">${{ product.price_per_kg }} {% trans "per kg" %}</p>
+                                    <p class="text-muted small">
+                                        <i class="fas fa-clock me-1"></i> {% trans "Added" %}: {{ product.created_at|date:"M d, Y" }}
+                                    </p>
+                                </div>
+                                <div class="card-footer bg-white">
+                                    <div class="d-flex justify-content-between">
+                                        <a href="{% url 'edit_product' product.id %}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-edit me-1"></i> {% trans "Edit" %}
+                                        </a>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="confirmDelete({{ product.id }}, '{{ product.safe_translation_getter.name|default:product.name|escapejs }}')">
+                                            <i class="fas fa-trash me-1"></i> {% trans "Delete" %}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="col-12 text-center py-5">
+                            <i class="fas fa-seedling fa-4x text-muted mb-3"></i>
+                            <h4>{% trans "No products yet" %}</h4>
+                            <p class="text-muted">{% trans "You haven't added any products yet." %}</p>
+                            <a href="{% url 'add_product' %}" class="btn btn-primary mt-2">
+                                <i class="fas fa-plus me-1"></i> {% trans "Add Your First Product" %}
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
                 </div>
                 
-                <div class="card-body">
-                    <div class="tab-content" id="myTabContent">
-                        <!-- Products Tab -->
-                        <div class="tab-pane fade show active" id="products" role="tabpanel">
-                            {% if products %}
-                            <div class="row">
-                                {% for product in products %}
-                                <div class="col-lg-6 col-md-12 mb-4">
-                                    <div class="card product-item-card h-100">
-                                        <div class="product-image-container">
-                                            {% if product.images.all %}
-                                            <img src="{{ product.images.first.image.url }}" class="card-img-top product-image" alt="{{ product.name }}">
-                                            {% else %}
-                                            <div class="card-img-top product-image-placeholder">
-                                                <i class="fas fa-seedling fa-3x text-muted"></i>
-                                            </div>
-                                            {% endif %}
-                                            <div class="product-type-badge">
-                                                {{ product.get_rice_type_display }}
-                                            </div>
+                <!-- Shorts Tab -->
+                <div class="tab-pane fade" id="shorts" role="tabpanel">
+                    <div class="row">
+                        {% for short in shorts %}
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-img-top position-relative" style="height: 180px; background-color: #000;">
+                                    <video class="w-100 h-100" style="object-fit: cover;" muted>
+                                        <source src="{{ short.video.url }}" type="video/mp4">
+                                    </video>
+                                    <div class="position-absolute top-50 start-50 translate-middle">
+                                        <a href="{% url 'shorts' %}" class="text-white">
+                                            <i class="fas fa-play fa-2x"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ short.safe_translation_getter.title|default:short.title }}</h5>
+                                    <p class="text-muted small">
+                                        <i class="fas fa-clock me-1"></i> {{ short.created_at|date:"M d, Y" }}
+                                    </p>
+                                    <div class="d-flex align-items-center mt-2">
+                                        <div class="me-3">
+                                            <i class="fas fa-heart text-danger"></i> 
+                                            <span>{{ short.like_set.count }}</span>
                                         </div>
-                                        
-                                        <div class="card-body">
-                                            <h5 class="card-title product-title">{{ product.name }}</h5>
-                                            <div class="product-price-tag">
-                                                ${{ product.price_per_kg }} <span class="price-unit">{% trans "per kg" %}</span>
-                                            </div>
-                                            <div class="product-meta">
-                                                <small class="text-muted">
-                                                    <i class="fas fa-clock me-1"></i>{% trans "Added" %}: {{ product.created_at|date:"M d, Y" }}
-                                                </small>
-                                            </div>
-                                        </div>
-                                        
-                                        <div class="card-footer bg-transparent">
-                                            <div class="d-flex gap-2">
-                                                <a href="{% url 'edit_product' product.id %}" class="btn btn-sm btn-outline-primary flex-fill">
-                                                    <i class="fas fa-edit me-1"></i>{% trans "Edit" %}
-                                                </a>
-                                                <button class="btn btn-sm btn-outline-danger" onclick="confirmDelete({{ product.id }}, '{{ product.name|escapejs }}')">
-                                                    <i class="fas fa-trash me-1"></i>{% trans "Delete" %}
-                                                </button>
-                                            </div>
+                                        <div>
+                                            <i class="fas fa-comment text-primary"></i> 
+                                            <span>{{ short.comment_set.count }}</span>
                                         </div>
                                     </div>
                                 </div>
-                                {% endfor %}
-                            </div>
-                            {% else %}
-                            <div class="empty-state">
-                                <div class="empty-icon">
-                                    <i class="fas fa-seedling fa-4x text-muted"></i>
-                                </div>
-                                <h4>{% trans "No products yet" %}</h4>
-                                <p class="text-muted">{% trans "You haven't added any products yet." %}</p>
-                                <a href="{% url 'add_product' %}" class="btn btn-primary">
-                                    <i class="fas fa-plus me-2"></i>{% trans "Add Your First Product" %}
-                                </a>
-                            </div>
-                            {% endif %}
-                        </div>
-                        
-                        <!-- Shorts Tab -->
-                        <div class="tab-pane fade" id="shorts" role="tabpanel">
-                            {% if shorts %}
-                            <div class="row">
-                                {% for short in shorts %}
-                                <div class="col-lg-6 col-md-12 mb-4">
-                                    <div class="card short-item-card h-100">
-                                        <div class="short-video-container">
-                                            <video class="short-video" muted>
-                                                <source src="{{ short.video.url }}" type="video/mp4">
-                                            </video>
-                                            <div class="video-overlay">
-                                                <a href="{% url 'shorts' %}" class="play-button">
-                                                    <i class="fas fa-play fa-2x"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                        
-                                        <div class="card-body">
-                                            <h5 class="card-title">{{ short.title }}</h5>
-                                            <div class="short-meta">
-                                                <small class="text-muted">
-                                                    <i class="fas fa-clock me-1"></i>{{ short.created_at|date:"M d, Y" }}
-                                                </small>
-                                            </div>
-                                            <div class="short-stats">
-                                                <span class="stat-item">
-                                                    <i class="fas fa-heart text-danger"></i>
-                                                    {{ short.like_set.count }}
-                                                </span>
-                                                <span class="stat-item">
-                                                    <i class="fas fa-comment text-primary"></i>
-                                                    {{ short.comment_set.count }}
-                                                </span>
-                                            </div>
-                                        </div>
-                                        
-                                        <div class="card-footer bg-transparent">
-                                            <div class="d-flex gap-2">
-                                                <a href="{% url 'edit_short' short.id %}" class="btn btn-sm btn-outline-primary flex-fill">
-                                                    <i class="fas fa-edit me-1"></i>{% trans "Edit" %}
-                                                </a>
-                                                <button class="btn btn-sm btn-outline-danger" onclick="confirmDeleteShort({{ short.id }}, '{{ short.title|escapejs }}')">
-                                                    <i class="fas fa-trash me-1"></i>{% trans "Delete" %}
-                                                </button>
-                                            </div>
-                                        </div>
+                                <div class="card-footer bg-white">
+                                    <div class="d-flex justify-content-between">
+                                        <a href="{% url 'shorts' %}" class="btn btn-sm btn-primary">
+                                            <i class="fas fa-play me-1"></i> {% trans "Watch" %}
+                                        </a>
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-trash me-1"></i> {% trans "Delete" %}
+                                        </button>
                                     </div>
                                 </div>
-                                {% endfor %}
                             </div>
-                            {% else %}
-                            <div class="empty-state">
-                                <div class="empty-icon">
-                                    <i class="fas fa-video fa-4x text-muted"></i>
-                                </div>
-                                <h4>{% trans "No shorts yet" %}</h4>
-                                <p class="text-muted">{% trans "You haven't uploaded any short videos yet." %}</p>
-                                <a href="{% url 'add_short' %}" class="btn btn-primary">
-                                    <i class="fas fa-plus me-2"></i>{% trans "Add Your First Short" %}
-                                </a>
-                            </div>
-                            {% endif %}
                         </div>
+                        {% empty %}
+                        <div class="col-12 text-center py-5">
+                            <i class="fas fa-video fa-4x text-muted mb-3"></i>
+                            <h4>{% trans "No shorts yet" %}</h4>
+                            <p class="text-muted">{% trans "You haven't uploaded any short videos yet." %}</p>
+                            <a href="{% url 'add_short' %}" class="btn btn-primary mt-2">
+                                <i class="fas fa-plus me-1"></i> {% trans "Add Your First Short" %}
+                            </a>
+                        </div>
+                        {% endfor %}
                     </div>
                 </div>
             </div>
             {% else %}
             <!-- Buyer Dashboard -->
-            <div class="card content-tabs-card">
+            <div class="card">
                 <div class="card-header">
-                    <h5 class="mb-0">
-                        <i class="fas fa-heart me-2"></i>{% trans "My Dashboard" %}
-                    </h5>
+                    <h5 class="mb-0">{% trans "My Dashboard" %}</h5>
                 </div>
                 <div class="card-body">
                     <ul class="nav nav-tabs" id="buyerTab" role="tablist">
                         <li class="nav-item" role="presentation">
                             <button class="nav-link active" id="favorites-tab" data-bs-toggle="tab" data-bs-target="#favorites" type="button" role="tab">
-                                <i class="fas fa-heart me-2"></i>{% trans "Favorites" %}
-                                <span class="badge bg-danger ms-1">{{ favorites.count }}</span>
+                                <i class="fas fa-heart me-1"></i> {% trans "Favorites" %}
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link" id="subscriptions-tab" data-bs-toggle="tab" data-bs-target="#subscriptions" type="button" role="tab">
-                                <i class="fas fa-bell me-2"></i>{% trans "Subscriptions" %}
-                                <span class="badge bg-info ms-1">{{ subscriptions.count }}</span>
+                                <i class="fas fa-bell me-1"></i> {% trans "Subscriptions" %}
                             </button>
                         </li>
                     </ul>
                     
-                    <div class="tab-content mt-4" id="buyerTabContent">
+                    <div class="tab-content mt-3" id="buyerTabContent">
                         <!-- Favorites Tab -->
                         <div class="tab-pane fade show active" id="favorites" role="tabpanel">
-                            {% if favorites %}
-                            <div class="row">
-                                {% for favorite in favorites %}
-                                <div class="col-lg-6 col-md-12 mb-3">
-                                    <div class="card favorite-item-card">
-                                        <div class="row g-0">
-                                            <div class="col-4">
-                                                {% if favorite.product.images.all %}
-                                                <img src="{{ favorite.product.images.first.image.url }}" class="favorite-image" alt="{{ favorite.product.name }}">
-                                                {% else %}
-                                                <div class="favorite-image-placeholder">
-                                                    <i class="fas fa-seedling fa-2x text-muted"></i>
-                                                </div>
-                                                {% endif %}
-                                            </div>
-                                            <div class="col-8">
-                                                <div class="card-body p-3">
-                                                    <h6 class="card-title mb-1">{{ favorite.product.name }}</h6>
-                                                    <div class="favorite-price">${{ favorite.product.price_per_kg }}/kg</div>
-                                                    <small class="text-muted">{{ favorite.product.seller.username }}</small>
-                                                    <div class="favorite-actions mt-2">
-                                                        <a href="{% url 'seller_profile' favorite.product.seller.id %}" class="btn btn-sm btn-outline-primary">
-                                                            {% trans "View" %}
-                                                        </a>
-                                                        <button class="btn btn-sm btn-outline-danger favorite-btn ms-1" data-product-id="{{ favorite.product.id }}">
-                                                            <i class="fas fa-heart"></i>
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                {% endfor %}
-                            </div>
-                            {% else %}
-                            <div class="empty-state">
-                                <div class="empty-icon">
-                                    <i class="fas fa-heart fa-4x text-muted"></i>
-                                </div>
+                            <div class="text-center py-5">
+                                <i class="fas fa-heart fa-4x text-muted mb-3"></i>
                                 <h4>{% trans "No favorites yet" %}</h4>
                                 <p class="text-muted">{% trans "You haven't added any products to your favorites yet." %}</p>
-                                <a href="{% url 'home' %}" class="btn btn-primary">
-                                    <i class="fas fa-search me-2"></i>{% trans "Browse Products" %}
+                                <a href="{% url 'home' %}" class="btn btn-primary mt-2">
+                                    <i class="fas fa-search me-1"></i> {% trans "Browse Products" %}
                                 </a>
                             </div>
-                            {% endif %}
                         </div>
                         
                         <!-- Subscriptions Tab -->
                         <div class="tab-pane fade" id="subscriptions" role="tabpanel">
-                            {% if subscriptions %}
-                            <div class="row">
-                                {% for subscription in subscriptions %}
-                                <div class="col-lg-6 col-md-12 mb-3">
-                                    <div class="card subscription-item-card">
-                                        <div class="row g-0">
-                                            <div class="col-4">
-                                                {% if subscription.seller.profile_image %}
-                                                <img src="{{ subscription.seller.profile_image.url }}" class="subscription-image" alt="{{ subscription.seller.username }}">
-                                                {% else %}
-                                                <div class="subscription-image-placeholder">
-                                                    <i class="fas fa-user fa-2x text-muted"></i>
-                                                </div>
-                                                {% endif %}
-                                            </div>
-                                            <div class="col-8">
-                                                <div class="card-body p-3">
-                                                    <h6 class="card-title mb-1">{{ subscription.seller.username }}</h6>
-                                                    <div class="subscription-badge">
-                                                        <i class="fas fa-store me-1"></i>{% trans "Seller" %}
-                                                    </div>
-                                                    <small class="text-muted d-block">
-                                                        {% trans "Subscribed" %}: {{ subscription.created_at|date:"M d, Y" }}
-                                                    </small>
-                                                    <div class="subscription-actions mt-2">
-                                                        <a href="{% url 'seller_profile' subscription.seller.id %}" class="btn btn-sm btn-outline-primary">
-                                                            {% trans "View Profile" %}
-                                                        </a>
-                                                        <button class="btn btn-sm btn-outline-danger ms-1" onclick="toggleSubscription({{ subscription.seller.id }})">
-                                                            <i class="fas fa-times"></i>
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                {% endfor %}
-                            </div>
-                            {% else %}
-                            <div class="empty-state">
-                                <div class="empty-icon">
-                                    <i class="fas fa-bell fa-4x text-muted"></i>
-                                </div>
+                            <div class="text-center py-5">
+                                <i class="fas fa-bell fa-4x text-muted mb-3"></i>
                                 <h4>{% trans "No subscriptions yet" %}</h4>
                                 <p class="text-muted">{% trans "You haven't subscribed to any sellers yet." %}</p>
-                                <a href="{% url 'home' %}" class="btn btn-primary">
-                                    <i class="fas fa-search me-2"></i>{% trans "Discover Sellers" %}
+                                <a href="{% url 'home' %}" class="btn btn-primary mt-2">
+                                    <i class="fas fa-search me-1"></i> {% trans "Discover Sellers" %}
                                 </a>
                             </div>
-                            {% endif %}
                         </div>
                     </div>
                 </div>
@@ -424,7 +266,7 @@
 
 <!-- Edit Profile Modal -->
 <div class="modal fade" id="editProfileModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">
@@ -436,45 +278,32 @@
                 <form method="post" enctype="multipart/form-data">
                     {% csrf_token %}
                     
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="email" class="form-label">
-                                    <i class="fas fa-envelope me-1"></i>{% trans "Email" %}
-                                </label>
-                                <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="phone" class="form-label">
-                                    <i class="fas fa-phone me-1"></i>{% trans "Phone" %}
-                                </label>
-                                <input type="tel" class="form-control" id="phone" name="phone" value="{{ user.phone }}">
-                            </div>
-                        </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">{% trans "Email" %}</label>
+                        <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
                     </div>
                     
                     <div class="mb-3">
-                        <label for="address" class="form-label">
-                            <i class="fas fa-map-marker-alt me-1"></i>{% trans "Address" %}
-                        </label>
+                        <label for="phone" class="form-label">{% trans "Phone" %}</label>
+                        <input type="tel" class="form-control" id="phone" name="phone" value="{{ user.phone }}">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="address" class="form-label">{% trans "Address" %}</label>
                         <textarea class="form-control" id="address" name="address" rows="3">{{ user.address }}</textarea>
                     </div>
                     
                     <div class="mb-3">
-                        <label for="profile_image" class="form-label">
-                            <i class="fas fa-image me-1"></i>{% trans "Profile Image" %}
-                        </label>
+                        <label for="profile_image" class="form-label">{% trans "Profile Image" %}</label>
                         <input type="file" class="form-control" id="profile_image" name="profile_image" accept="image/*">
                         {% if user.profile_image %}
                         <div class="form-text">{% trans "Leave empty to keep current image" %}</div>
                         {% endif %}
                     </div>
                     
-                    <div class="d-flex justify-content-end gap-2">
-                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
-                            <i class="fas fa-times me-1"></i>{% trans "Cancel" %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="button" class="btn btn-outline-secondary me-md-2" data-bs-dismiss="modal">
+                            {% trans "Cancel" %}
                         </button>
                         <button type="submit" class="btn btn-primary">
                             <i class="fas fa-save me-1"></i>{% trans "Save Changes" %}
@@ -489,26 +318,10 @@
 <script>
 function confirmDelete(productId, productName) {
     if (confirm('{% trans "Are you sure you want to delete" %} "' + productName + '"? {% trans "This action cannot be undone." %}')) {
+        // Create a form and submit it
         const form = document.createElement('form');
         form.method = 'POST';
         form.action = '{% url "delete_product" 0 %}'.replace('0', productId);
-        
-        const csrfToken = document.createElement('input');
-        csrfToken.type = 'hidden';
-        csrfToken.name = 'csrfmiddlewaretoken';
-        csrfToken.value = document.querySelector('[name=csrfmiddlewaretoken]').value;
-        
-        form.appendChild(csrfToken);
-        document.body.appendChild(form);
-        form.submit();
-    }
-}
-
-function confirmDeleteShort(shortId, shortTitle) {
-    if (confirm('{% trans "Are you sure you want to delete" %} "' + shortTitle + '"? {% trans "This action cannot be undone." %}')) {
-        const form = document.createElement('form');
-        form.method = 'POST';
-        form.action = '{% url "delete_short" 0 %}'.replace('0', shortId);
         
         const csrfToken = document.createElement('input');
         csrfToken.type = 'hidden';

@@ -10,9 +10,13 @@ from django.utils.translation import get_language, activate
 from parler.utils.context import switch_language
 from datetime import datetime, timedelta
 import json
+import logging
 
 from .models import User, SellerRequest, RiceProduct, ProductImage, Short, Like, Comment, Subscription, VideoUploadTracker, Favorite, Message
 from .forms import RiceProductForm, ShortForm, SellerRequestForm
+
+# Set up logging
+logger = logging.getLogger(__name__)
 
 def home(request):
     """Homepage showing all rice products with current language translations"""
@@ -66,77 +70,226 @@ def home(request):
     }
     return render(request, 'home.html', context)
 
-def register_view(request):
-    if request.method == 'POST':
-        # Check if it's AJAX request
-        if request.content_type == 'application/json':
-            try:
-                data = json.loads(request.body)
-                username = data.get('username')
-                email = data.get('email')
-                password = data.get('password')
-                phone = data.get('phone', '')
-                address = data.get('address', '')
-            except json.JSONDecodeError:
-                return JsonResponse({'success': False, 'message': 'Invalid JSON data'})
-        else:
-            # Regular form submission
-            username = request.POST.get('username')
-            email = request.POST.get('email')
-            password = request.POST.get('password')
-            phone = request.POST.get('phone', '')
-            address = request.POST.get('address', '')
-        
-        # Validation
-        if not username or not email or not password:
-            return JsonResponse({'success': False, 'message': 'Username, email and password are required'})
-        
-        if User.objects.filter(username=username).exists():
-            return JsonResponse({'success': False, 'message': 'Username already exists'})
-        
-        if User.objects.filter(email=email).exists():
-            return JsonResponse({'success': False, 'message': 'Email already exists'})
-        
-        try:
-            user = User.objects.create_user(
-                username=username,
-                email=email,
-                password=password,
-                phone=phone,
-                address=address
-            )
-            
-            login(request, user)
-            return JsonResponse({'success': True, 'message': 'Registration successful'})
-        except Exception as e:
-            return JsonResponse({'success': False, 'message': f'Registration failed: {str(e)}'})
+def category_view(request, category_slug):
+    """View products by category"""
+    current_language = get_language()
     
-    return JsonResponse({'success': False, 'message': 'Invalid request method'})
+    # Map slug to rice_type
+    category_map = {
+        'basmati': 'basmati',
+        'jasmine': 'jasmine',
+        'brown': 'brown',
+        'white': 'white',
+        'wild': 'wild',
+        'arborio': 'arborio',
+        'sushi': 'sushi',
+        'long-grain': 'long_grain',
+        'short-grain': 'short_grain',
+    }
+    
+    rice_type = category_map.get(category_slug)
+    if not rice_type:
+        # Handle invalid category
+        return redirect('home')
+    
+    # Get products by rice type
+    products = RiceProduct.objects.filter(
+        is_active=True, 
+        rice_type=rice_type
+    ).select_related('seller').prefetch_related('images')
+    
+    # Add favorite status for each product if user is authenticated
+    if request.user.is_authenticated:
+        user_favorites = Favorite.objects.filter(user=request.user).values_list('product_id', flat=True)
+        for product in products:
+            product.is_favorite = product.id in user_favorites
+        
+        # Get unread messages count
+        unread_messages_count = request.user.get_unread_messages_count()
+    else:
+        unread_messages_count = 0
+    
+    # Pagination
+    paginator = Paginator(products, 12)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    # Get display name for category
+    category_display = dict(RiceProduct.RICE_TYPES).get(rice_type, rice_type.replace('_', ' ').title())
+    
+    context = {
+        'page_obj': page_obj,
+        'category': category_display,
+        'category_slug': category_slug,
+        'rice_types': RiceProduct.RICE_TYPES,
+        'current_language': current_language,
+        'unread_messages_count': unread_messages_count,
+    }
+    return render(request, 'category.html', context)
+
+def register_view(request):
+    """Handle user registration - simplified and more reliable"""
+    if request.method == 'POST':
+        try:
+            # Log the request for debugging
+            logger.info(f"Registration attempt from IP: {request.META.get('REMOTE_ADDR')}")
+            
+            # Handle both JSON and form data
+            if request.content_type and 'application/json' in request.content_type:
+                try:
+                    data = json.loads(request.body.decode('utf-8'))
+                    logger.info("Received JSON data")
+                except (json.JSONDecodeError, UnicodeDecodeError) as e:
+                    logger.error(f"JSON decode error: {str(e)}")
+                    return JsonResponse({
+                        'success': False, 
+                        'message': 'Invalid JSON data format'
+                    })
+            else:
+                # Form data
+                data = request.POST.dict()
+                logger.info("Received form data")
+            
+            # Extract and validate fields
+            username = data.get('username', '').strip()
+            email = data.get('email', '').strip().lower()
+            password = data.get('password', '').strip()
+            phone = data.get('phone', '').strip()
+            address = data.get('address', '').strip()
+            
+            logger.info(f"Registration data: username={username}, email={email}")
+            
+            # Validation
+            errors = []
+            
+            if not username:
+                errors.append('Username is required')
+            elif len(username) < 3:
+                errors.append('Username must be at least 3 characters long')
+            elif len(username) > 30:
+                errors.append('Username must be less than 30 characters')
+            elif User.objects.filter(username__iexact=username).exists():
+                errors.append('Username already exists')
+            
+            if not email:
+                errors.append('Email is required')
+            else:
+                # Simple email validation
+                import re
+                email_pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+                if not re.match(email_pattern, email):
+                    errors.append('Please enter a valid email address')
+                elif User.objects.filter(email__iexact=email).exists():
+                    errors.append('Email already exists')
+            
+            if not password:
+                errors.append('Password is required')
+            elif len(password) < 6:
+                errors.append('Password must be at least 6 characters long')
+            
+            # If there are validation errors, return them
+            if errors:
+                logger.warning(f"Validation errors: {errors}")
+                return JsonResponse({
+                    'success': False,
+                    'message': '; '.join(errors)
+                })
+            
+            # Create the user
+            try:
+                user = User.objects.create_user(
+                    username=username,
+                    email=email,
+                    password=password,
+                    phone=phone,
+                    address=address,
+                    user_type='buyer'  # Default to buyer
+                )
+                
+                logger.info(f"User created successfully: {username}")
+                
+                # Log the user in
+                login(request, user)
+                
+                logger.info(f"User logged in successfully: {username}")
+                
+                return JsonResponse({
+                    'success': True,
+                    'message': f'Welcome {username}! Registration successful!',
+                    'redirect_url': '/'
+                })
+                
+            except Exception as e:
+                logger.error(f"Error creating user: {str(e)}")
+                return JsonResponse({
+                    'success': False,
+                    'message': f'Failed to create account: {str(e)}'
+                })
+                
+        except Exception as e:
+            logger.error(f"Unexpected registration error: {str(e)}")
+            return JsonResponse({
+                'success': False,
+                'message': 'An unexpected error occurred. Please try again.'
+            })
+    
+    # GET request
+    return JsonResponse({
+        'success': False,
+        'message': 'Only POST method is allowed'
+    })
 
 def login_view(request):
+    """Handle user login"""
     if request.method == 'POST':
-        # Check if it's AJAX request
-        if request.content_type == 'application/json':
-            try:
-                data = json.loads(request.body)
-                username = data.get('username')
-                password = data.get('password')
-            except json.JSONDecodeError:
-                return JsonResponse({'success': False, 'message': 'Invalid JSON data'})
-        else:
-            # Regular form submission
-            username = request.POST.get('username')
-            password = request.POST.get('password')
-        
-        if not username or not password:
-            return JsonResponse({'success': False, 'message': 'Username and password are required'})
-        
-        user = authenticate(request, username=username, password=password)
-        if user:
-            login(request, user)
-            return JsonResponse({'success': True, 'message': 'Login successful'})
-        else:
-            return JsonResponse({'success': False, 'message': 'Invalid credentials'})
+        try:
+            # Handle both JSON and form data
+            if request.content_type and 'application/json' in request.content_type:
+                try:
+                    data = json.loads(request.body.decode('utf-8'))
+                except (json.JSONDecodeError, UnicodeDecodeError):
+                    return JsonResponse({'success': False, 'message': 'Invalid JSON data'})
+            else:
+                data = request.POST.dict()
+            
+            username = data.get('username', '').strip()
+            password = data.get('password', '').strip()
+            
+            if not username or not password:
+                return JsonResponse({
+                    'success': False, 
+                    'message': 'Username and password are required'
+                })
+            
+            # Authenticate user
+            user = authenticate(request, username=username, password=password)
+            
+            if user is not None:
+                if user.is_active:
+                    login(request, user)
+                    logger.info(f"User logged in: {username}")
+                    return JsonResponse({
+                        'success': True, 
+                        'message': f'Welcome back, {user.username}!',
+                        'redirect_url': '/'
+                    })
+                else:
+                    return JsonResponse({
+                        'success': False, 
+                        'message': 'Your account is disabled'
+                    })
+            else:
+                return JsonResponse({
+                    'success': False, 
+                    'message': 'Invalid username or password'
+                })
+                
+        except Exception as e:
+            logger.error(f"Login error: {str(e)}")
+            return JsonResponse({
+                'success': False, 
+                'message': 'An error occurred during login'
+            })
     
     return JsonResponse({'success': False, 'message': 'Invalid request method'})
 

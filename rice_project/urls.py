@@ -4,17 +4,19 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.conf.urls.i18n import i18n_patterns
 
+# Non-translatable URLs (like API endpoints)
 urlpatterns = [
-    path('admin/', admin.site.urls),
     path('i18n/', include('django.conf.urls.i18n')),
 ]
 
-# Use i18n_patterns with prefix_default_language=True to show /uz/ for Uzbek
+# Translatable URLs
 urlpatterns += i18n_patterns(
+    path('admin/', admin.site.urls),
     path('', include('rice_app.urls')),
-    prefix_default_language=True  # This will show /uz/ for Uzbek
+    prefix_default_language=False,
 )
 
+# Serve media files during development
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

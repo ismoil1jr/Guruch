@@ -130,7 +130,7 @@
                 </div>
             </div>
             
-            <!-- Enhanced Product Modal -->
+            <!-- Product Modal -->
             <div class="modal fade" id="productModal{{ product.id }}" tabindex="-1">
                 <div class="modal-dialog modal-xl">
                     <div class="modal-content">
@@ -332,6 +332,7 @@
         <span>{% trans "Shorts" %}</span>
     </a>
 </div>
+{% endblock %}
 
 {% block extra_js %}
 <script>
@@ -345,76 +346,9 @@ document.addEventListener('DOMContentLoaded', function() {
             
             if (!productId) return;
             
-            toggleFavorite(productId, btn);
+            app.toggleFavorite(productId, btn);
         }
     });
-    
-    // Toggle favorite function
-    function toggleFavorite(productId, btn) {
-        fetch('{% url "toggle_favorite" %}', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
-            },
-            body: JSON.stringify({ product_id: productId })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                const icon = btn.querySelector('i');
-                const isModal = btn.classList.contains('favorite-btn-modal');
-                
-                if (data.is_favorite) {
-                    icon.className = 'fas fa-heart' + (isModal ? ' me-2' : '');
-                    btn.classList.add('favorited');
-                    btn.title = '{% trans "Remove from favorites" %}';
-                    if (isModal) {
-                        btn.innerHTML = '<i class="fas fa-heart me-2"></i>{% trans "Remove from Favorites" %}';
-                    }
-                } else {
-                    icon.className = 'far fa-heart' + (isModal ? ' me-2' : '');
-                    btn.classList.remove('favorited');
-                    btn.title = '{% trans "Add to favorites" %}';
-                    if (isModal) {
-                        btn.innerHTML = '<i class="far fa-heart me-2"></i>{% trans "Add to Favorites" %}';
-                    }
-                }
-                
-                // Show success message
-                showToast(data.is_favorite ? '{% trans "Added to favorites" %}' : '{% trans "Removed from favorites" %}', 'success');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            showToast('{% trans "Error updating favorites" %}', 'error');
-        });
-    }
-    
-    // Show toast notification
-    function showToast(message, type) {
-        const toast = document.createElement('div');
-        toast.className = `toast-notification ${type}`;
-        toast.innerHTML = `
-            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>
-            ${message}
-        `;
-        
-        document.body.appendChild(toast);
-        
-        setTimeout(() => {
-            toast.classList.add('show');
-        }, 100);
-        
-        setTimeout(() => {
-            toast.classList.remove('show');
-            setTimeout(() => {
-                toast.remove();
-            }, 300);
-        }, 3000);
-    }
 });
 </script>
-{% endblock %}
-
 {% endblock %}

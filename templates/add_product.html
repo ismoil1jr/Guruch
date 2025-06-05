@@ -1,9 +1,8 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load i18n %}
-{% load parler_tags %}
 
-{% block title %}{% trans "Add Product - Rice Market" %}{% endblock %}
+{% block title %}{% trans "Add Product" %} - {% trans "Rice Market" %}{% endblock %}
 
 {% block content %}
 <div class="container mt-4">
@@ -12,7 +11,7 @@
             <div class="card">
                 <div class="card-header">
                     <h2 class="mb-0">
-                        <i class="fas fa-plus-circle me-2"></i>{% trans "Add New Product" %}
+                        <i class="fas fa-plus me-2"></i>{% trans "Add New Product" %}
                     </h2>
                 </div>
                 <div class="card-body">
@@ -137,7 +136,8 @@
                                 <div class="mb-3">
                                     <label for="{{ form.images.id_for_label }}" class="form-label">{{ form.images.label }}</label>
                                     {{ form.images }}
-                                    <div class="form-text">{% trans "Upload up to 8 high-quality images of your product" %}</div>
+                                    <div class="form-text">{% trans "You can upload up to 8 images" %}</div>
+                                    <div id="image-preview" class="row mt-2"></div>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -145,6 +145,9 @@
                                     <label for="{{ form.video.id_for_label }}" class="form-label">{% trans "Product Video" %} ({% trans "optional" %})</label>
                                     {{ form.video }}
                                     <div class="form-text">{% trans "Upload a video showcasing your product" %}</div>
+                                    <video id="videoPreview" class="video-preview mt-2" controls style="display: none;">
+                                    </video>
+                                    <div id="videoDuration" class="mt-2"></div>
                                 </div>
                             </div>
                         </div>
@@ -164,16 +167,74 @@
     </div>
 </div>
 
-<style>
-.fi {
-    width: 20px;
-    height: 15px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    display: inline-block;
-}
-.fi-uz { background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMTUiIHZpZXdCb3g9IjAgMCAyMCAxNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjE1IiBmaWxsPSIjMDA5OUNDIi8+CjxyZWN0IHk9IjUiIHdpZHRoPSIyMCIgaGVpZ2h0PSI1IiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjEwIiB3aWR0aD0iMjAiIGhlaWdodD0iNSIgZmlsbD0iIzAwOTk0NCIvPgo8L3N2Zz4K'); }
-.fi-ru { background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMTUiIHZpZXdCb3g9IjAgMCAyMCAxNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjE1IiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjUiIHdpZHRoPSIyMCIgaGVpZ2h0PSI1IiBmaWxsPSIjMDA1MkE1Ii8+CjxyZWN0IHk9IjEwIiB3aWR0aD0iMjAiIGhlaWdodD0iNSIgZmlsbD0iI0Q1MkIxRSIvPgo8L3N2Zz4K'); }
-.fi-us { background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMTUiIHZpZXdCb3g9IjAgMCAyMCAxNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjE1IiBmaWxsPSIjQjIyMjM0Ii8+CjxyZWN0IHk9IjEiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxIiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjMiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxIiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxIiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjciIHdpZHRoPSIyMCIgaGVpZ2h0PSIxIiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjkiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxIiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHk9IjExIiB3aWR0aD0iMjAiIGhlaWdodD0iMSIgZmlsbD0iI0ZGRkZGRiIvPgo8cmVjdCB5PSIxMyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEiIGZpbGw9IiNGRkZGRkYiLz4KPHJlY3Qgd2lkdGg9IjgiIGhlaWdodD0iOCIgZmlsbD0iIzNDM0I2RSIvPgo8L3N2Zz4K'); }
-</style>
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle image preview
+    const imageInput = document.getElementById('{{ form.images.id_for_label }}');
+    if (imageInput) {
+        imageInput.addEventListener('change', function(e) {
+            const files = e.target.files;
+            const previewContainer = document.getElementById('image-preview');
+            previewContainer.innerHTML = '';
+            
+            Array.from(files).forEach((file, index) => {
+                if (index < 8) { // Limit to 8 images
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            const div = document.createElement('div');
+                            div.className = 'col-3 mb-2';
+                            div.innerHTML = `
+                                <div class="position-relative">
+                                    <img src="${e.target.result}" class="img-thumbnail w-100" style="height: 80px; object-fit: cover;">
+                                    <small class="text-muted d-block text-center">${file.name}</small>
+                                </div>
+                            `;
+                            previewContainer.appendChild(div);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+            });
+            
+            if (files.length > 8) {
+                alert('{% trans "Only the first 8 images will be uploaded." %}');
+            }
+        });
+    }
+    
+    // Handle video preview
+    const videoInput = document.getElementById('{{ form.video.id_for_label }}');
+    const videoPreview = document.getElementById('videoPreview');
+    const videoDuration = document.getElementById('videoDuration');
+    
+    if (videoInput) {
+        videoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            
+            if (file) {
+                if (!file.type.startsWith('video/')) {
+                    alert('{% trans "Please select a valid video file." %}');
+                    return;
+                }
+                
+                const url = URL.createObjectURL(file);
+                videoPreview.src = url;
+                videoPreview.style.display = 'block';
+                
+                videoPreview.addEventListener('loadedmetadata', function() {
+                    const duration = videoPreview.duration;
+                    videoDuration.innerHTML = `<span class="text-info"><i class="fas fa-info-circle"></i> {% trans "Duration:" %} ${Math.round(duration)}s</span>`;
+                });
+            } else {
+                videoPreview.style.display = 'none';
+                videoDuration.innerHTML = '';
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
+
 {% endblock %}

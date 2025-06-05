@@ -1,0 +1,370 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{{ category }} - {% trans "Rice Market" %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Category Header -->
+    <div class="category-header mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="category-title">
+                    <i class="fas fa-seedling me-2 text-success"></i>{{ category }}
+                </h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'home' %}">{% trans "Home" %}</a></li>
+                        <li class="breadcrumb-item active">{{ category }}</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="col-md-4">
+                <form method="GET" action="{% url 'home' %}" class="search-form">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="{% trans 'Search products...' %}" name="search">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Category Description -->
+    <div class="category-description mb-4 p-4 bg-light rounded">
+        <div class="row align-items-center">
+            <div class="col-md-9">
+                <h4>{% trans "About" %} {{ category }}</h4>
+                <p>
+                    {% if category_slug == 'basmati' %}
+                    {% trans "Basmati rice is a long-grain rice known for its fragrance and delicate flavor. It's perfect for pilaf and biryani dishes." %}
+                    {% elif category_slug == 'jasmine' %}
+                    {% trans "Jasmine rice is aromatic with a subtle floral scent. It's commonly used in Southeast Asian cuisine." %}
+                    {% elif category_slug == 'brown' %}
+                    {% trans "Brown rice is a whole grain rice with the inedible outer hull removed. It's more nutritious than white rice." %}
+                    {% elif category_slug == 'white' %}
+                    {% trans "White rice is milled rice that has had its husk, bran, and germ removed. It's the most commonly consumed form of rice." %}
+                    {% elif category_slug == 'wild' %}
+                    {% trans "Wild rice is actually not rice but a species of grass. It has a chewy texture and nutty flavor." %}
+                    {% elif category_slug == 'arborio' %}
+                    {% trans "Arborio rice is short-grain rice with high starch content, perfect for making risotto." %}
+                    {% elif category_slug == 'sushi' %}
+                    {% trans "Sushi rice is short-grain Japanese rice that becomes sticky when cooked, ideal for making sushi." %}
+                    {% elif category_slug == 'long-grain' %}
+                    {% trans "Long-grain rice has a firm, dry texture and stays separate when cooked." %}
+                    {% elif category_slug == 'short-grain' %}
+                    {% trans "Short-grain rice is short and plump with a high starch content, making it sticky when cooked." %}
+                    {% else %}
+                    {% trans "Explore our selection of quality rice products in this category." %}
+                    {% endif %}
+                </p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="category-icon">
+                    <i class="fas fa-seedling fa-4x text-success"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Products Grid -->
+    <div class="products-section">
+        <div class="section-header">
+            <h2 class="section-title">{{ category }} {% trans "Products" %}</h2>
+            <div class="results-info">
+                <span class="results-count">{{ page_obj.paginator.count }} {% trans "products found" %}</span>
+            </div>
+        </div>
+        
+        {% if page_obj %}
+        <div class="products-grid">
+            {% for product in page_obj %}
+            <div class="product-card-container">
+                <div class="product-card">
+                    <!-- Product Image -->
+                    <div class="product-image-wrapper">
+                        {% if product.images.all %}
+                        <img src="{{ product.images.first.image.url }}" class="product-image" alt="{{ product.name }}">
+                        {% else %}
+                        <div class="product-image-placeholder">
+                            <i class="fas fa-seedling fa-3x text-muted"></i>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Product Badges -->
+                        <div class="product-badges">
+                            <span class="rice-type-badge">{{ product.get_rice_type_display }}</span>
+                        </div>
+                        
+                        <!-- Favorite Button -->
+                        {% if user.is_authenticated %}
+                        <button class="favorite-btn {% if product.is_favorite %}favorited{% endif %}" 
+                                data-product-id="{{ product.id }}" 
+                                title="{% if product.is_favorite %}{% trans 'Remove from favorites' %}{% else %}{% trans 'Add to favorites' %}{% endif %}">
+                            <i class="{% if product.is_favorite %}fas{% else %}far{% endif %} fa-heart"></i>
+                        </button>
+                        {% endif %}
+                        
+                        <!-- Quick Actions Overlay -->
+                        <div class="product-overlay">
+                            <div class="overlay-actions">
+                                <button class="btn btn-view-details" data-bs-toggle="modal" data-bs-target="#productModal{{ product.id }}">
+                                    <i class="fas fa-eye me-1"></i>{% trans "View Details" %}
+                                </button>
+                                {% if user.is_authenticated and user != product.seller %}
+                                <a href="{% url 'contact_seller' product.seller.id %}" class="btn btn-contact-seller">
+                                    <i class="fas fa-envelope me-1"></i>{% trans "Contact" %}
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Info -->
+                    <div class="product-info">
+                        <h5 class="product-title">{{ product.name }}</h5>
+                        <div class="product-price">
+                            ${{ product.price_per_kg }} <span class="price-unit">{% trans "per kg" %}</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="product-location">
+                                <i class="fas fa-map-marker-alt me-1"></i>{{ product.location }}
+                            </div>
+                            <div class="product-seller">
+                                <i class="fas fa-user me-1"></i>
+                                <a href="{% url 'seller_profile' product.seller.id %}" class="seller-link">{{ product.seller.username }}</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Actions -->
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-details" data-bs-toggle="modal" data-bs-target="#productModal{{ product.id }}">
+                            <i class="fas fa-info-circle me-1"></i>{% trans "Details" %}
+                        </button>
+                        {% if user.is_authenticated and user != product.seller %}
+                        <a href="{% url 'contact_seller' product.seller.id %}" class="btn btn-outline-primary btn-contact">
+                            <i class="fas fa-envelope me-1"></i>{% trans "Contact" %}
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Modal -->
+            <div class="modal fade" id="productModal{{ product.id }}" tabindex="-1">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                <i class="fas fa-seedling me-2 text-success"></i>{{ product.name }}
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <!-- Product details content - same as in home.html -->
+                            <div class="row">
+                                <!-- Product Images/Video -->
+                                <div class="col-lg-6">
+                                    {% if product.images.all %}
+                                    <div id="productCarousel{{ product.id }}" class="carousel slide product-carousel" data-bs-ride="carousel">
+                                        <div class="carousel-inner">
+                                            {% for image in product.images.all %}
+                                            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                                <img src="{{ image.image.url }}" class="d-block w-100 carousel-image" alt="{{ product.name }}">
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+                                        {% if product.images.count > 1 %}
+                                        <div class="carousel-indicators">
+                                            {% for image in product.images.all %}
+                                            <button type="button" data-bs-target="#productCarousel{{ product.id }}" data-bs-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active"{% endif %}></button>
+                                            {% endfor %}
+                                        </div>
+                                        <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel{{ product.id }}" data-bs-slide="prev">
+                                            <span class="carousel-control-prev-icon"></span>
+                                        </button>
+                                        <button class="carousel-control-next" type="button" data-bs-target="#productCarousel{{ product.id }}" data-bs-slide="next">
+                                            <span class="carousel-control-next-icon"></span>
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                    {% else %}
+                                    <div class="modal-image-placeholder">
+                                        <i class="fas fa-seedling fa-5x text-muted"></i>
+                                        <p class="mt-3 text-muted">{% trans "No images available" %}</p>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if product.video %}
+                                    <div class="product-video-section">
+                                        <h6 class="video-title">
+                                            <i class="fas fa-play-circle me-2 text-primary"></i>{% trans "Product Video" %}
+                                        </h6>
+                                        <video controls class="product-video">
+                                            <source src="{{ product.video.url }}" type="video/mp4">
+                                            {% trans "Your browser does not support the video tag." %}
+                                        </video>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <!-- Product Details -->
+                                <div class="col-lg-6">
+                                    <div class="product-details-section">
+                                        <div class="product-header">
+                                            <h3 class="product-modal-title">{{ product.name }}</h3>
+                                            <div class="product-modal-price">
+                                                ${{ product.price_per_kg }} <span class="price-unit">{% trans "per kg" %}</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Product Specifications -->
+                                        <div class="product-specs">
+                                            <h5 class="specs-title">{% trans "Product Information" %}</h5>
+                                            <div class="specs-grid">
+                                                <div class="spec-item">
+                                                    <span class="spec-label">
+                                                        <i class="fas fa-tag me-2"></i>{% trans "Type:" %}
+                                                    </span>
+                                                    <span class="spec-value">{{ product.get_rice_type_display }}</span>
+                                                </div>
+                                                <div class="spec-item">
+                                                    <span class="spec-label">
+                                                        <i class="fas fa-map-marker-alt me-2"></i>{% trans "Location:" %}
+                                                    </span>
+                                                    <span class="spec-value">{{ product.location }}</span>
+                                                </div>
+                                                <div class="spec-item">
+                                                    <span class="spec-label">
+                                                        <i class="fas fa-truck me-2"></i>{% trans "Delivery:" %}
+                                                    </span>
+                                                    <span class="spec-value">{{ product.delivery_regions }}</span>
+                                                </div>
+                                                <div class="spec-item">
+                                                    <span class="spec-label">
+                                                        <i class="fas fa-user me-2"></i>{% trans "Seller:" %}
+                                                    </span>
+                                                    <span class="spec-value">
+                                                        <a href="{% url 'seller_profile' product.seller.id %}" class="seller-link">{{ product.seller.username }}</a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Product Description -->
+                                        <div class="product-description">
+                                            <h5 class="description-title">{% trans "Description" %}</h5>
+                                            <p class="description-text">{{ product.description }}</p>
+                                        </div>
+                                        
+                                        <!-- Action Buttons -->
+                                        {% if user.is_authenticated and user != product.seller %}
+                                        <div class="modal-actions">
+                                            <a href="{% url 'contact_seller' product.seller.id %}" class="btn btn-primary btn-lg btn-contact-main">
+                                                <i class="fas fa-envelope me-2"></i>{% trans "Contact Seller" %}
+                                            </a>
+                                            <button class="btn btn-outline-danger btn-lg favorite-btn-modal" data-product-id="{{ product.id }}">
+                                                <i class="{% if product.is_favorite %}fas{% else %}far{% endif %} fa-heart me-2"></i>
+                                                {% if product.is_favorite %}{% trans "Remove from Favorites" %}{% else %}{% trans "Add to Favorites" %}{% endif %}
+                                            </button>
+                                        </div>
+                                        {% elif not user.is_authenticated %}
+                                        <div class="modal-actions">
+                                            <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#loginModal">
+                                                <i class="fas fa-sign-in-alt me-2"></i>{% trans "Login to Contact Seller" %}
+                                            </button>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-seedling fa-5x text-muted"></i>
+            </div>
+            <h3>{% trans "No products found in this category" %}</h3>
+            <p class="text-muted">{% trans "Try checking out other categories or come back later." %}</p>
+            <a href="{% url 'home' %}" class="btn btn-primary mt-3">
+                <i class="fas fa-home me-2"></i>{% trans "Back to Home" %}
+            </a>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+    <nav aria-label="{% trans 'Page navigation' %}" class="pagination-nav">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1">
+                    <i class="fas fa-angle-double-left me-1"></i>{% trans "First" %}
+                </a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                    <i class="fas fa-angle-left me-1"></i>{% trans "Previous" %}
+                </a>
+            </li>
+            {% endif %}
+            
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+                {% endif %}
+            {% endfor %}
+            
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                    {% trans "Next" %}<i class="fas fa-angle-right ms-1"></i>
+                </a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">
+                    {% trans "Last" %}<i class="fas fa-angle-double-right ms-1"></i>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle favorite button clicks - same as in home.html
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.favorite-btn') || e.target.closest('.favorite-btn-modal')) {
+            e.preventDefault();
+            const btn = e.target.closest('.favorite-btn') || e.target.closest('.favorite-btn-modal');
+            const productId = btn.dataset.productId;
+            
+            if (!productId) return;
+            
+            app.toggleFavorite(productId, btn);
+        }
+    });
+});
+</script>
+{% endblock %}
+
+{% endblock %}

@@ -24,7 +24,7 @@ SECRET_KEY = 'django-insecure-n!o=q^+(#fpvie_jmg5+r#*1%r!wfzofx*a_s5@)z2qw$i6$+p
 DEBUG = True
 
 # ALLOWED_HOSTS - Fixed the main issue
-ALLOWED_HOSTS = ['guruch.pythonanywhere.com']
+ALLOWED_HOSTS = ['127.0.0.1','guruch.pythonanywhere.com']
 
 
 # Application definition
